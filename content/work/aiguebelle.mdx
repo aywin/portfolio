@@ -1,0 +1,38 @@
+export const facts = [
+  ["Role", "Data Science Engineering Intern"],
+  ["Period", "April to July 2025"],
+  ["Data", "Deliveries from 2021 to 2025"],
+  ["Result", "16% MAPE on the test set"],
+];
+
+## The problem
+
+Aiguebelle makes chocolate and has to deliver it. Trucks, stock and costs all depend on volumes that move from one period to the next. The history was there, from 2021 to 2025. The task was to model it well enough to support delivery decisions.
+
+## The approach
+
+I started with exploratory analysis and built explanatory variables from the history. Then I compared several families of models:
+
+- **Exponential smoothing and time series**, which only need the past values and set the reference.
+- **Linear regression**, which is easy to read and shows what each variable brings.
+- **Random Forest and XGBoost**, which can capture interactions a line cannot.
+
+Comparing them on the same test set matters more than the choice of any one of them. A heavier model has to earn its place against exponential smoothing.
+
+## The result
+
+The model kept reached a **MAPE of 16% on the test set**: on data it had not seen, it was off by 16% of the real value on average.
+
+It then went into production, with a FastAPI back end, a Next.js interface and a PostgreSQL database. Around it I built business indicators in Excel, an ABC classification and cost tracking in Power BI for delivery directors.
+
+## Limits
+
+- An average error hides its spread. Two models with the same 16% can carry very different risks if one of them is wrong on the largest deliveries.
+- MAPE weighs small volumes heavily: missing 2 units out of 10 counts as much as missing 200 out of 1,000.
+- A model trained on 2021 to 2025 needs its error tracked after that, and a rule for when to train it again.
+
+## What I would add today
+
+I would give a range with every value, not a single number, and report the error by ABC class next to the global one. A delivery director decides differently when the range is narrow and when it is wide.
+
+*The company's data is not published here. The chart on the home page uses invented numbers.*

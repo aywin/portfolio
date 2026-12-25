@@ -1,0 +1,38 @@
+export const facts = [
+  ["Role", "Research project, SIANA"],
+  ["Period", "September 2024 to January 2025"],
+  ["Data", "Vibration signals from a test bench"],
+  ["Models", "SVM, CNN and LSTM"],
+];
+
+## The problem
+
+A train bearing gives warnings before it fails, and most of them are in its vibrations. The project had two questions. Is this bearing faulty? And how is the fault likely to progress?
+
+## From the bench to the data
+
+I reviewed the literature, including how to place the sensors, then defined the experimental protocol and recorded the signals on a test bench. The signals were then described in two ways:
+
+- **In time**, with statistics such as RMS, skewness and kurtosis.
+- **In frequency**, with the Fourier transform and wavelets, which also keep track of when an event happens.
+
+<BearingLab />
+
+Move the slider a little and compare the two numbers. With a small defect, the overall energy barely changes while kurtosis already rises, because it reacts to rare, sharp shocks. This is why one statistic is not enough to describe a bearing.
+
+## The models
+
+- **SVM** works on the extracted features. It needs little data, and depends on how good those features are.
+- **CNN** learns its own patterns from the signal.
+- **LSTM** follows the order of events, which suits the question of progression.
+
+I trained the three and compared them, then set the results against published methods in a scientific report defended before a jury.
+
+## Limits
+
+- A test bench is cleaner than a train. Speed, load and surrounding noise all change the signal in service.
+- Deep models need many examples of faults, and those take time to produce on a bench.
+
+## What I would add today
+
+I would test on bearings that never appear in training. It is a harder test than new recordings from a known bearing, and closer to what a maintenance team faces.
