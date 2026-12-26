@@ -59,7 +59,7 @@ export function BearingLab() {
           <div><dt className="text-slate">Kurtosis, presence of shocks</dt><dd className="font-serif text-3xl">{s.kurtosis.toFixed(1)}</dd><dd className="text-base text-slate">{pct(s.kurtosis, healthy.kurtosis)} against healthy</dd></div>
         </dl>
       </div>
-      <figcaption className="mt-5 text-base text-slate">Simulated signal, not the project&apos;s recordings. Both statistics are computed from the curve you see.</figcaption>
+      <figcaption className="mt-5 text-base text-slate">Simulated signal. Both statistics are computed from the curve you see.</figcaption>
     </figure>
   );
 }

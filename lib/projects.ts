@@ -25,9 +25,9 @@ export const projects: Record<Slug, Project> = {
     slug: "bearings",
     href: "/work/bearings",
     title: "Hearing a train bearing fail",
-    context: "SIANA research project, 2024 to 2025",
+    context: "SIANA research project, team of five, 2024 to 2025",
     summary:
-      "From the test bench to the models: vibration signals recorded, described with statistics, spectra and wavelets, then classified with SVM, CNN and LSTM.",
+      "How to catch a fault before it stops a train: which sensor, where to put it, what to extract from the signal, and which model to trust.",
     cta: "Read the bearing case",
   },
   processmate: {
@@ -54,7 +54,12 @@ export const projects: Record<Slug, Project> = {
 export const otherWork = [
   {
     title: "Heartbeat classification from ECG signals",
-    text: "Compared SVM, KNN and logistic regression. F1-score above 90%. Served through a Flask API in Docker.",
+    text: "Logistic regression on heartbeats of 140 points. F1-score of 98%: 16 errors on 1,000 test heartbeats. Served with a Flask API and a web page, with training and prediction in separate Docker services.",
+    year: "2025",
+  },
+  {
+    title: "Molecular dynamics of a battery electrolyte",
+    text: "In a pair, simulated 7,000 atoms with LAMMPS: 800 molecules packed, brought to equilibrium at 300 K, then followed for 40 picoseconds. Fitted the mean squared displacement in Python and found a diffusion coefficient of 1.5 × 10⁻⁵ cm²/s.",
     year: "2025",
   },
   {

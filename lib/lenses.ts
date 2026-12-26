@@ -32,7 +32,7 @@ export const lenses: Record<string, Lens> = {
     title: "Data Scientist · Quantitative Methods",
     headline: "I model uncertain systems and measure how wrong the model can be.",
     intro:
-      "Probability, stochastic processes and time series, applied so far to deliveries, vibration signals and production lines.",
+      "Probability, stochastic processes and time series, applied so far to deliveries, production lines and molecular simulation.",
     work: ["aiguebelle", "dice", "bearings", "processmate"],
     cv: cv.quantitative,
   },
@@ -40,7 +40,7 @@ export const lenses: Record<string, Lens> = {
     title: "Data Scientist · Supply Chain",
     headline: "I help operations teams see where the flow breaks.",
     intro:
-      "Deliveries modelled from their history, bottlenecks simulated, machine faults read in the signal.",
+      "Deliveries modelled from their history, bottlenecks simulated, machine faults studied through their signals.",
     work: ["aiguebelle", "dice", "bearings", "processmate"],
     cv: cv.supplyChain,
   },
