@@ -31,7 +31,7 @@ const education = [
 
 const tools = [
   ["Modelling", "Python, R, scikit-learn, XGBoost, PyTorch, Keras, time series, statistics"],
-  ["Language models", "Gemini, Claude, OpenAI, Hugging Face, RAG, tool calling, fine-tuning (Qwen), evaluation"],
+  ["Language models", "Gemini, Claude, OpenAI, Qwen, Mistral, Hugging Face, RAG, tool calling, fine-tuning, evaluation"],
   ["Production", "FastAPI, Flask, Django, Next.js, Docker, Git, Linux, GCP, AWS"],
   ["Data", "SQL, PostgreSQL, Supabase, Neo4j, IBM DataStage, Power BI, Excel (VBA)"],
 ];
@@ -80,7 +80,7 @@ export function Home({ lens }: { lens: Lens }) {
             })}
           </div>
 
-          <h3 className="mt-20 text-3xl">Smaller projects</h3>
+          <h3 className="mt-20 text-3xl">Other projects</h3>
           <ul className="mt-6 grid gap-x-14 gap-y-8 md:grid-cols-2">
             {otherWork.map((o) => (
               <li key={o.title}>

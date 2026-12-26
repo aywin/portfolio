@@ -12,7 +12,7 @@ npm run dev
 | What | Where |
 | --- | --- |
 | Case studies | `content/work/*.mdx` |
-| Project titles, summaries, order of smaller projects | `lib/projects.ts` |
+| Project titles, summaries, other projects | `lib/projects.ts` |
 | Opening text and project order for `/`, `/ai`, `/finance`, `/supply-chain` | `lib/lenses.ts` |
 | Experience, education, tools | `components/home.tsx` |
 | Contact links | `lib/site.ts` |
