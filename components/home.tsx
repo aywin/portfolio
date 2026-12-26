@@ -31,7 +31,7 @@ const education = [
 
 const tools = [
   ["Modelling", "Python, R, scikit-learn, XGBoost, PyTorch, Keras, time series, statistics"],
-  ["Language models", "Gemini, Claude, OpenAI, Hugging Face, RAG, tool calling, fine-tuning, evaluation"],
+  ["Language models", "Gemini, Claude, OpenAI, Hugging Face, RAG, tool calling, fine-tuning (Qwen), evaluation"],
   ["Production", "FastAPI, Flask, Django, Next.js, Docker, Git, Linux, GCP, AWS"],
   ["Data", "SQL, PostgreSQL, Supabase, Neo4j, IBM DataStage, Power BI, Excel (VBA)"],
 ];
