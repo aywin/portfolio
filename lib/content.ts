@@ -8,6 +8,9 @@ export type Slug = "aiguebelle" | "processmate" | "bearings" | "open-banking" | 
 
 export type Project = {
   slug: Slug;
+  /** Used in the opening index. */
+  short: T;
+  client: string;
   title: T;
   context: T;
   goal: T;
@@ -21,6 +24,8 @@ export type Project = {
 export const projects: Record<Slug, Project> = {
   aiguebelle: {
     slug: "aiguebelle",
+    short: { fr: "Livraisons de chocolat", en: "Chocolate deliveries" },
+    client: "Aiguebelle",
     title: { fr: "Modélisation des livraisons de chocolat", en: "Modelling chocolate deliveries" },
     context: { fr: "Aiguebelle, industrie agroalimentaire. Stage, avril à juillet 2025", en: "Aiguebelle, food manufacturing. Internship, April to July 2025" },
     goal: { fr: "Modéliser les livraisons pour appuyer les décisions de la direction.", en: "Model deliveries to support management decisions." },
@@ -38,7 +43,7 @@ export const projects: Record<Slug, Project> = {
         "KPIs in Excel, ABC classification and cost tracking in Power BI",
       ],
     },
-    result: { value: { fr: "16 %", en: "16%" }, label: { fr: "de MAPE sur le jeu de test", en: "MAPE on the test set" } },
+    result: { value: { fr: "16 %", en: "16%" }, label: { fr: "de MAPE chez Aiguebelle, sur le jeu de test", en: "MAPE at Aiguebelle, on the test set" } },
     tools: { fr: "Python, scikit-learn, XGBoost, FastAPI, Next.js, PostgreSQL, Power BI, Excel (VBA, xlwings)", en: "Python, scikit-learn, XGBoost, FastAPI, Next.js, PostgreSQL, Power BI, Excel (VBA, xlwings)" },
     detail: [
       {
@@ -67,6 +72,8 @@ export const projects: Record<Slug, Project> = {
 
   processmate: {
     slug: "processmate",
+    short: { fr: "Procédures bancaires", en: "Banking procedures" },
+    client: "TNP Consultants",
     title: { fr: "Cartographie automatique des procédures bancaires", en: "Automated mapping of banking procedures" },
     context: { fr: "ProcessMate, TNP Consultants. Année de césure, août 2025 à août 2026", en: "ProcessMate, TNP Consultants. Gap year, August 2025 to August 2026" },
     goal: { fr: "Accélérer la formalisation des procédures bancaires en gardant la conformité.", en: "Speed up the documentation of banking procedures while keeping compliance." },
@@ -113,6 +120,8 @@ export const projects: Record<Slug, Project> = {
 
   bearings: {
     slug: "bearings",
+    short: { fr: "Roulements de trains", en: "Train bearings" },
+    client: "SIANA",
     title: { fr: "Diagnostic des défauts de roulements de trains", en: "Fault diagnosis on train bearings" },
     context: { fr: "Projet de recherche avec SIANA, équipe de cinq. Septembre 2024 à janvier 2025", en: "Research project with SIANA, team of five. September 2024 to January 2025" },
     goal: { fr: "Détecter un défaut et identifier son type à partir des signaux de capteurs.", en: "Detect a fault and identify its type from sensor signals." },
@@ -158,6 +167,8 @@ export const projects: Record<Slug, Project> = {
 
   "open-banking": {
     slug: "open-banking",
+    short: { fr: "Open Banking", en: "Open Banking" },
+    client: "Attijariwafa Bank",
     title: { fr: "Stratégie d’intégration de l’Open Banking au Maroc", en: "Open Banking integration strategy in Morocco" },
     context: { fr: "Projet innovation, Attijariwafa Bank. Novembre 2024 à janvier 2025", en: "Innovation project, Attijariwafa Bank. November 2024 to January 2025" },
     goal: { fr: "Définir comment Attijariwafa Bank peut mieux se positionner, et quels services proposer.", en: "Define how Attijariwafa Bank can position itself better, and which services to offer." },
@@ -180,6 +191,8 @@ export const projects: Record<Slug, Project> = {
 
   goldratt: {
     slug: "goldratt",
+    short: { fr: "Flux et goulots", en: "Flow and bottlenecks" },
+    client: "Centrale Lyon",
     title: { fr: "Simulation du jeu de dés de Goldratt", en: "Goldratt dice game simulation" },
     context: { fr: "Théorie des contraintes, Centrale Lyon. Novembre 2026", en: "Theory of Constraints, Centrale Lyon. November 2026" },
     goal: { fr: "Montrer l’effet de la variabilité sur les stocks et le débit d’une ligne.", en: "Show how variability affects stock and throughput on a line." },
@@ -348,17 +361,13 @@ export const ui = {
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },
-  goal: { fr: "Objectif", en: "Goal" },
-  tools: { fr: "Outils", en: "Tools" },
   others: { fr: "Autres projets", en: "Other projects" },
   education: { fr: "Formation", en: "Education" },
   skills: { fr: "Compétences", en: "Skills" },
   competitions: { fr: "Compétitions", en: "Competitions" },
   certificates: { fr: "Certificats et langues", en: "Certificates and languages" },
-  seeProjects: { fr: "Voir les projets", en: "See the projects" },
   cv: { fr: "CV (PDF)", en: "CV (PDF)" },
   detail: { fr: "Voir le détail", en: "See the details" },
-  play: { fr: "Lancer la simulation", en: "Run the simulation" },
   next: { fr: "Projet suivant", en: "Next project" },
   availability: { fr: "Stage de fin d’études de 6 mois, à partir d’avril 2027.", en: "Six-month final-year internship, from April 2027." },
 } satisfies Record<string, T>;

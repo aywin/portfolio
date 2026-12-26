@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { r } from "@/lib/random";
+import { r, seeded } from "@/lib/random";
 import type { Lang } from "@/lib/site";
 
 const text = {
@@ -22,14 +22,14 @@ type State = { queues: number[]; rolls: number[]; starved: boolean[]; history: n
 const initial: State = { queues: Array(STATIONS - 1).fill(START), rolls: [], starved: [], history: [0] };
 
 /** One round: stations play in order and can only move what is waiting in front of them. */
-function play(s: State, mode: Mode): State {
+function play(s: State, mode: Mode, rand = Math.random): State {
   const { min, max } = modes[mode];
   const queues = [...s.queues];
   const rolls: number[] = [];
   const starved: boolean[] = [];
   let out = 0;
   for (let i = 0; i < STATIONS; i++) {
-    const roll = min + Math.floor(Math.random() * (max - min + 1));
+    const roll = min + Math.floor(rand() * (max - min + 1));
     const available = i === 0 ? Infinity : queues[i - 1];
     const moved = Math.min(roll, available);
     if (i > 0) queues[i - 1] -= moved;
@@ -40,10 +40,18 @@ function play(s: State, mode: Mode): State {
   return { queues, rolls, starved, history: [...s.history, s.history[s.history.length - 1] + out] };
 }
 
+/** Opens on a typical finished run: its gap is close to the average over 400 runs. */
+const opening = (() => {
+  const rand = seeded(2);
+  let s = initial;
+  for (let i = 0; i < 20; i++) s = play(s, "wide", rand);
+  return s;
+})();
+
 export function DiceGame({ lang }: { lang: Lang }) {
   const t = text[lang];
   const [mode, setMode] = useState<Mode>("wide");
-  const [state, setState] = useState<State>(initial);
+  const [state, setState] = useState<State>(opening);
   const rounds = state.history.length - 1;
   const done = state.history[rounds];
   const expected = rounds * AVERAGE;
@@ -59,8 +67,8 @@ export function DiceGame({ lang }: { lang: Lang }) {
   const actual = state.history.map((v, i) => `${px(i)},${py(v)}`);
 
   return (
-    <div className="bg-mist">
-      <div className="p-5 md:p-8">
+    <div>
+      <div>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <fieldset>
             <legend className="mb-2 font-semibold">{t.mode}</legend>
@@ -87,7 +95,7 @@ export function DiceGame({ lang }: { lang: Lang }) {
             return (
               <li key={i} className="flex flex-col justify-end">
                 <div className="flex min-h-20 sm:min-h-28 flex-wrap-reverse content-start gap-1" aria-hidden="true">
-                  {Array.from({ length: shown }, (_, k) => <span key={k} className={`size-3.5 ${(q ?? 0) > 12 ? "bg-error" : "bg-ink"}`} />)}
+                  {Array.from({ length: shown }, (_, k) => <span key={k} className={`size-3.5 ${(q ?? 0) > 9 ? "bg-error" : "bg-ink"}`} />)}
                 </div>
                 <p className="num mt-2 text-base text-slate">{q === null ? t.unlimited : `${q} ${t.waiting}`}</p>
                 <div className={`mt-1 border-t-2 pt-2 ${state.starved[i] ? "border-error" : "border-ink"}`}>

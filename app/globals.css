@@ -6,7 +6,7 @@
   --color-line: #c9d3e0;
   --color-slate: #56627a;
   --color-ink: #1f2a44;
-  /* Reserved for error in every figure. Never used for links or buttons. */
+  /* Each project redefines these colours for its own section, see .world-* below. */
   --color-error: #d1274b;
   --font-serif: var(--font-pagella), "Palatino Linotype", Palatino, serif;
   --font-sans: var(--font-instrument), system-ui, sans-serif;
@@ -19,13 +19,21 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--color-ink); color: #fff; }
 
+/* One world per project: page, panel, lines, quiet text, text, accent. */
+.world-aiguebelle { --color-paper: #38190f; --color-mist: #4a2417; --color-line: #7a4a35; --color-slate: #dfbfa6; --color-ink: #fff1e2; --color-error: #f5a04c; }
+.world-processmate { --color-paper: #0c2b22; --color-mist: #123a2e; --color-line: #2f6552; --color-slate: #a9cdbd; --color-ink: #eafff4; --color-error: #ffd34d; }
+.world-bearings { --color-paper: #f6be17; --color-mist: #ffd040; --color-line: #a97e00; --color-slate: #4b3a05; --color-ink: #17150d; --color-error: #c4122f; }
+.world-open-banking { --color-paper: #d9e6ff; --color-mist: #f2f6ff; --color-line: #9db6e8; --color-slate: #3c4f7d; --color-ink: #10245c; --color-error: #e0470f; }
+.world-goldratt { --color-paper: #7c1630; --color-mist: #8f2540; --color-line: #b9566d; --color-slate: #f3c6cf; --color-ink: #fff4ee; --color-error: #ffc94a; }
+[class^="world-"], [class*=" world-"] { background: var(--color-paper); color: var(--color-ink); }
+
 @layer components {
   .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
   .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--color-slate); }
   .link:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.25rem; border: 1px solid var(--color-ink); font-weight: 550; cursor: pointer; }
-  .btn-solid { background: var(--color-ink); color: #fff; }
-  .btn-solid:hover { background: #0f1830; }
+  .btn-solid { background: var(--color-ink); color: var(--color-paper); }
+  .btn-solid:hover { opacity: 0.88; }
   .btn-line:hover { background: var(--color-mist); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .num { font-variant-numeric: lining-nums tabular-nums; }
@@ -42,4 +50,7 @@ p { text-wrap: pretty; }
 }
 
 @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+.turning { animation: turn 9s linear infinite; transform-box: view-box; transform-origin: 110px 110px; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
