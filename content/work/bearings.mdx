@@ -2,7 +2,7 @@ export const facts = [
   ["Role", "Research project, SIANA"],
   ["Period", "September 2024 to January 2025"],
   ["Team", "Five students, supervised by a PhD student"],
-  ["Subject", "Fault detection, from sensor to model"],
+  ["Models", "SVM and CNN"],
 ];
 
 ## The problem
@@ -25,20 +25,22 @@ A raw recording mixes the bearing with gears, shafts and noise. After filtering,
 
 Move the slider a little and compare the two numbers. With a small defect, the overall energy barely changes while kurtosis already rises, because it reacts to rare, sharp shocks. This is why one statistic is not enough to describe a bearing.
 
-## From features to models
+## From real data to models
 
-We then worked through a published case on railway wheels, where strain gauges on the track measure the force of each passing wheel. Two routes stand out:
+We worked on real data covering five states of a bearing: healthy, damaged on the ball, on the inner race, on the outer race, and with combined defects. We trained and compared two kinds of model:
 
-- **Wavelet features with an SVM.** The features are chosen by hand, so it is easier to see why the model decides.
-- **Signals turned into images for a CNN.** The network learns its own patterns, at the price of more data and less transparency.
+- **SVM.** It works on features chosen by hand, so it is easier to see why the model decides.
+- **CNN.** The network learns its own patterns, at the price of more data and less transparency.
 
-A third route, a threshold on the signal, is the easiest to run. It raises few false alarms and misses more defects.
+We read our work against a published case on railway wheels, where strain gauges on the track measure the force of each passing wheel and the same two families of models are compared.
 
 ## Limits
 
-- Results from different articles are hard to compare: the sensors, the defects and the test sets all differ.
-- Wheels and bearings do not fail in the same way, so what works on one has to be tested again on the other.
+- Combined defects are the difficult case: two faults overlap in the same signal.
+- Results from different articles are hard to compare with ours: the sensors, the defects and the test sets all differ.
 
 ## What I would add today
 
 I would test on bearings that never appear in training. It is a harder test than new recordings from a known bearing, and closer to what a maintenance team faces.
+
+*The data and detailed results are confidential, so they do not appear here.*

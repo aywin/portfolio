@@ -27,7 +27,7 @@ export const projects: Record<Slug, Project> = {
     title: "Hearing a train bearing fail",
     context: "SIANA research project, team of five, 2024 to 2025",
     summary:
-      "How to catch a fault before it stops a train: which sensor, where to put it, what to extract from the signal, and which model to trust.",
+      "Real data from healthy and damaged bearings, turned into features with statistics, spectra and wavelets, then used to train and compare SVM and CNN models.",
     cta: "Read the bearing case",
   },
   processmate: {
