@@ -2,6 +2,12 @@
 
 import { useId, useMemo, useState } from "react";
 import { gaussian, r, seeded } from "@/lib/random";
+import type { Lang } from "@/lib/site";
+
+const text = {
+  fr: { lead: "Lissage exponentiel, une des méthodes comparées.", legend: "Points : livraisons par semaine. Ligne : modèle.", red: "Rouge : erreur.", error: "de MAPE sur cette série fictive", label: "Réactivité du modèle (alpha)", low: "Faible", high: "Forte", good: "Meilleur réglage pour cette série.", slow: "Trop lent : le modèle réagit en retard aux ruptures.", fast: "Trop réactif : le modèle suit le bruit.", note: "Données fictives, calcul réel à une semaine d’horizon." },
+  en: { lead: "Exponential smoothing, one of the methods compared.", legend: "Dots: weekly deliveries. Line: model.", red: "Red: error.", error: "MAPE on this made-up series", label: "Model reactivity (alpha)", low: "Low", high: "High", good: "Best setting for this series.", slow: "Too slow: the model reacts late to breaks.", fast: "Too reactive: the model follows the noise.", note: "Made-up data, real calculation one week ahead." },
+};
 
 const WEEKS = 78;
 
@@ -52,46 +58,33 @@ function Plot({ model, from, width, height, className }: { model: number[]; from
   );
 }
 
-export function SmoothingLab() {
+export function SmoothingLab({ lang }: { lang: Lang }) {
+  const t = text[lang];
+  const pct = (x: number) => (lang === "fr" ? `${x.toFixed(1).replace(".", ",")} %` : `${x.toFixed(1)}%`);
   const id = useId();
-  const [value, setValue] = useState(6);
+  const [value, setValue] = useState(12);
   const model = useMemo(() => smooth(value / 100), [value]);
   const error = errors[value - 3];
   const gap = error - best;
-  const reading =
-    gap < 0.2
-      ? "This is about as good as this method gets here. What remains is noise, or something the model has not been told."
-      : value < errors.indexOf(best) + 3
-        ? "The model reacts late. When deliveries jump, it needs weeks to catch up."
-        : "The model chases last week's noise and mistakes it for a trend.";
+   const reading = gap < 0.2 ? t.good : value < errors.indexOf(best) + 3 ? t.slow : t.fast;
 
   return (
-    <figure className="bg-mist">
-      <div className="wrap py-8 md:py-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-          <p className="max-w-xl">
-            <span className="font-semibold">Try to beat the error.</span> Dots are weekly deliveries, the line is the model,{" "}
-            <span className="font-semibold text-error">red is what it got wrong</span>.
-          </p>
-          <p className="num font-serif text-3xl md:text-4xl" aria-live="polite">
-            {error.toFixed(1)}% <span className="font-sans text-base text-slate">average error</span>
-          </p>
-        </div>
-        <Plot model={model} from={0} width={1080} height={250} className="mt-5 hidden w-full sm:block" />
-        <Plot model={model} from={WEEKS - 30} width={350} height={190} className="mt-5 w-full sm:hidden" />
-        <div className="mt-3 grid items-center gap-x-10 gap-y-2 md:grid-cols-[minmax(0,26rem)_1fr]">
-          <div>
-            <label htmlFor={id} className="block font-semibold">How fast the model reacts</label>
-            <input id={id} type="range" min={3} max={97} value={value} onChange={(e) => setValue(Number(e.target.value))}
-              aria-valuetext={`Smoothing ${(value / 100).toFixed(2)}, average error ${error.toFixed(1)} percent`} />
-            <div className="flex justify-between text-base text-slate"><span>Slowly</span><span>At once</span></div>
-          </div>
-          <p className="min-h-[3.2em] max-w-md">{reading}</p>
-        </div>
-        <figcaption className="mt-5 text-base text-slate">
-          Invented data, real calculation: exponential smoothing, one week ahead.
-        </figcaption>
+    <figure className="bg-mist p-5 md:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+        <p><span className="font-semibold">{t.lead}</span> {t.legend} <span className="font-semibold text-error">{t.red}</span></p>
+        <p className="num font-serif text-2xl md:text-3xl" aria-live="polite">{pct(error)} <span className="font-sans text-base text-slate">{t.error}</span></p>
       </div>
+      <Plot model={model} from={0} width={1080} height={240} className="mt-5 hidden w-full sm:block" />
+      <Plot model={model} from={WEEKS - 30} width={350} height={170} className="mt-5 w-full sm:hidden" />
+      <div className="mt-3 grid items-center gap-x-10 gap-y-2 md:grid-cols-[minmax(0,24rem)_1fr]">
+        <div>
+          <label htmlFor={id} className="block font-semibold">{t.label}</label>
+          <input id={id} type="range" min={3} max={97} value={value} onChange={(e) => setValue(Number(e.target.value))} aria-valuetext={`${(value / 100).toFixed(2)}, ${pct(error)} ${t.error}`} />
+          <div className="flex justify-between text-slate"><span>{t.low}</span><span>{t.high}</span></div>
+        </div>
+        <p className="min-h-[3em] md:min-h-0">{reading}</p>
+      </div>
+      <figcaption className="mt-4 text-slate">{t.note}</figcaption>
     </figure>
   );
 }

@@ -1,9 +1,12 @@
-import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  pageExtensions: ["ts", "tsx", "mdx"],
   turbopack: { root: __dirname },
+  // Addresses of the first version of the site.
+  redirects: async () => [
+    { source: "/work/:slug", destination: "/en/projects/:slug", permanent: true },
+    { source: "/play/dice-game", destination: "/en/projects/goldratt", permanent: true },
+  ],
 };
 
-export default createMDX({})(config);
+export default config;

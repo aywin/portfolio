@@ -1,29 +1,19 @@
-# Portfolio of Aymar Ouedraogo
+# Portfolio d'Aymar Ouedraogo
 
-Next.js, TypeScript, Tailwind CSS and MDX. Every page is static.
+Site bilingue (français à la racine, anglais sous `/en`), pages statiques. Next.js, TypeScript, Tailwind CSS.
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Where to change things
-
-| What | Where |
+| Contenu | Fichier |
 | --- | --- |
-| Case studies | `content/work/*.mdx` |
-| Project titles, summaries, other projects | `lib/projects.ts` |
-| Opening text and project order for `/`, `/ai`, `/finance`, `/supply-chain` | `lib/lenses.ts` |
-| Experience, education, tools | `components/home.tsx` |
-| Contact links | `lib/site.ts` |
-| CVs | `public/cv/` (keep the file names) |
+| Tous les textes, en français et en anglais | `lib/content.ts` |
+| Liens de contact | `lib/site.ts` |
+| CV (garder les noms de fichiers) | `public/cv/` |
+| Simulations et graphiques | `components/` |
 
-Red (`--color-error`) is reserved for error in the figures. Do not use it for links or buttons.
+Versions par type de candidature : `/ai`, `/finance`, `/supply-chain`, `/conseil`, et les mêmes sous `/en`. L'ordre des projets, l'introduction et le CV changent, les faits restent les mêmes.
 
-## Deploy
-
-Import the repository in Vercel; no setting is needed. Turn on Web Analytics in the project to count CV downloads and contact clicks.
-
-## Fonts
-
-TeX Gyre Pagella (GUST Font License) and Instrument Sans (SIL Open Font License).
+Polices : TeX Gyre Pagella (GUST Font License), Instrument Sans (SIL Open Font License).

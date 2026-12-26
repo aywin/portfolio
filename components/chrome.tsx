@@ -1,43 +1,38 @@
 import Link from "next/link";
-import { cv, site } from "@/lib/site";
+import { ui } from "@/lib/content";
+import { homePath, site, type Lang } from "@/lib/site";
 import { TrackedLink } from "./tracked-link";
 
-export function Header() {
+export function Header({ lang, other }: { lang: Lang; other: string }) {
   return (
-    <header className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-5">
-      <Link href="/" className="font-serif text-xl">{site.name}</Link>
-      <nav aria-label="Main" className="flex gap-x-5 md:gap-x-7">
-        <Link className="py-2 hover:underline" href="/#work">Work</Link>
-        <Link className="py-2 hover:underline" href="/#experience">Experience</Link>
-        <Link className="py-2 hover:underline" href="#contact">Contact</Link>
+    <header className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 md:py-5">
+      <Link href={homePath(lang)} className="py-2 font-serif text-xl">{site.name}</Link>
+      <nav aria-label={lang === "fr" ? "Principal" : "Main"} className="flex gap-x-5 md:gap-x-7">
+        <Link className="py-2 hover:underline" href={`${homePath(lang)}#projects`}>{ui.projects[lang]}</Link>
+        <Link className="hidden py-2 hover:underline sm:block" href={`${homePath(lang)}#experience`}>{ui.experience[lang]}</Link>
+        <a className="py-2 hover:underline" href="#contact">{ui.contact[lang]}</a>
+        {/* A full page load, because each language has its own <html lang>. */}
+        <a className="py-2 font-semibold hover:underline" href={other} hrefLang={lang === "fr" ? "en" : "fr"}>{lang === "fr" ? "English" : "Français"}</a>
       </nav>
     </header>
   );
 }
 
-export function Contact({ resume = cv.general }: { resume?: string }) {
+export function Contact({ lang, cv }: { lang: Lang; cv: string }) {
+  const links = [
+    [ui.cv[lang], cv, "CV"],
+    ["LinkedIn", site.linkedin, "LinkedIn"],
+    ["GitHub", site.github, "GitHub"],
+  ];
   return (
-    <footer id="contact" className="mt-24 bg-ink text-white md:mt-32">
-      <div className="wrap grid gap-10 py-16 md:grid-cols-[1fr_auto] md:gap-20 md:py-20">
-        <div>
-          <h2 className="text-4xl md:text-5xl">Let’s talk about your data.</h2>
-          <p className="mt-5 max-w-lg text-[#d5dcea]">
-            I am looking for a six-month final-year internship from April 2027. Write to me in English or French.
-          </p>
-          <TrackedLink event="Email" href={`mailto:${site.email}`} className="mt-7 inline-block text-lg break-all underline underline-offset-4 hover:decoration-2 focus-visible:outline-white">
-            {site.email}
-          </TrackedLink>
-        </div>
-        <ul className="flex flex-col gap-1">
-          {[
-            ["CV in English (PDF)", resume, "CV English"],
-            ["CV in French (PDF)", cv.french, "CV French"],
-            ["LinkedIn", site.linkedin, "LinkedIn"],
-            ["GitHub", site.github, "GitHub"],
-          ].map(([label, href, event]) => (
-            <li key={label}>
-              <TrackedLink event={event} href={href} className="inline-block py-2 underline underline-offset-4 hover:decoration-2 focus-visible:outline-white">{label}</TrackedLink>
-            </li>
+    <footer id="contact" className="mt-20 bg-ink text-white md:mt-28">
+      <div className="wrap py-12 md:py-16">
+        <h2 className="text-3xl md:text-4xl">{ui.contact[lang]}</h2>
+        <p className="mt-3 text-[#d5dcea]">{ui.availability[lang]}</p>
+        <ul className="mt-6 flex flex-col gap-x-10 gap-y-1 md:flex-row md:flex-wrap">
+          <li><TrackedLink event="Email" href={`mailto:${site.email}`} className="inline-block py-2 break-all underline underline-offset-4 focus-visible:outline-white">{site.email}</TrackedLink></li>
+          {links.map(([label, href, event]) => (
+            <li key={event}><TrackedLink event={event} href={href} className="inline-block py-2 underline underline-offset-4 focus-visible:outline-white">{label}</TrackedLink></li>
           ))}
         </ul>
       </div>

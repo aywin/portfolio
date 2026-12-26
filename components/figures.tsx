@@ -1,6 +1,6 @@
 /** Small drawings for the project list. Red marks the error in each of them. */
 import { gaussian, r, seeded } from "@/lib/random";
-import type { Slug } from "@/lib/projects";
+import type { Slug } from "@/lib/content";
 
 const ink = "var(--color-ink)";
 const red = "var(--color-error)";
@@ -79,12 +79,34 @@ function Dice() {
   );
 }
 
-const drawings: Record<Slug, () => React.ReactNode> = { aiguebelle: Deliveries, bearings: Bearing, processmate: ProcessMap, dice: Dice };
+function OpenBanking() {
+  const apps = [28, 85, 142];
+  return (
+    <>
+      <g fill="none" stroke={ink} strokeWidth="2">
+        <path d="M120 85H176" />
+        {apps.map((y) => <path key={y} d={`M224 85H262V${y}H300`} />)}
+      </g>
+      <path d="M40 62L80 40L120 62ZM48 70V112M69 70V112M91 70V112M112 70V112M38 122H122" fill="var(--color-mist)" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
+      <rect x="176" y="66" width="48" height="38" rx="6" fill={ink} />
+      <text x="200" y="90" textAnchor="middle" fontSize="15" fontWeight="600" fill="#fff" fontFamily="var(--font-sans)">API</text>
+      {apps.map((y) => <g key={y}><rect x="300" y={y - 20} width="62" height="40" rx="6" fill="var(--color-mist)" stroke={ink} strokeWidth="2" /><path d={`M312 ${y - 6}H350M312 ${y + 6}H336`} stroke={ink} strokeWidth="2" /></g>)}
+    </>
+  );
+}
+
+const drawings: Record<Slug, () => React.ReactNode> = {
+  aiguebelle: Deliveries,
+  bearings: Bearing,
+  processmate: ProcessMap,
+  "open-banking": OpenBanking,
+  goldratt: Dice,
+};
 
 export function ProjectFigure({ slug }: { slug: Slug }) {
   const Drawing = drawings[slug];
   return (
-    <div className="bg-mist p-5 md:p-7">
+    <div className="bg-mist p-4 md:p-7">
       <svg viewBox="0 0 400 170" className="w-full" aria-hidden="true"><Drawing /></svg>
     </div>
   );

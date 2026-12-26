@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/home";
-import { lenses } from "@/lib/lenses";
+import { lenses } from "@/lib/content";
+import { lensMetadata } from "@/lib/document";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(lenses).map((lens) => ({ lens }));
@@ -8,11 +9,10 @@ export const generateStaticParams = () => Object.keys(lenses).map((lens) => ({ l
 type Props = { params: Promise<{ lens: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const lens = lenses[(await params).lens];
-  // Same content in another order, so search engines are pointed to the main page.
-  return { description: `${lens.headline} ${lens.intro}`, alternates: { canonical: "/" }, robots: { index: false, follow: true } };
+  return lensMetadata("fr", lenses[(await params).lens]);
 }
 
 export default async function Page({ params }: Props) {
-  return <Home lens={lenses[(await params).lens]} />;
+  const { lens } = await params;
+  return <Home lang="fr" lens={lenses[lens]} other={`/en/${lens}`} />;
 }

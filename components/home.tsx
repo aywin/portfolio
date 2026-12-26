@@ -1,154 +1,113 @@
 import Link from "next/link";
-import type { Lens } from "@/lib/lenses";
-import { otherWork, projects } from "@/lib/projects";
+import { certificates, competitions, education, experience, otherProjects, projects, skills, ui, type Lens } from "@/lib/content";
+import { projectPath, site, type Lang } from "@/lib/site";
 import { Contact, Header } from "./chrome";
 import { ProjectFigure } from "./figures";
-import { SmoothingLab } from "./smoothing-lab";
 import { TrackedLink } from "./tracked-link";
 
-const experience = [
-  {
-    place: "TNP Consultants", role: "Junior Consultant, Data & AI (gap year)", dates: "Aug 2025 to Aug 2026",
-    text: "Built a multi-agent system that turns banking documents and legacy code into process maps. Ran client workshops and demos with bank directors and senior managers. Built ETL pipelines with IBM DataStage and Supabase.",
-    href: "/work/processmate", link: "ProcessMate case",
-  },
-  {
-    place: "Aiguebelle", role: "Data Science Engineering Intern", dates: "Apr to Jul 2025",
-    text: "Modelled chocolate deliveries and put the tool in production. Built business indicators in Excel, an ABC classification and cost tracking in Power BI for delivery directors.",
-    href: "/work/aiguebelle", link: "Aiguebelle case",
-  },
-  {
-    place: "Kertys", role: "Data Science Summer Intern", dates: "Jul to Aug 2024",
-    text: "Built a recommendation system for banking products from client transactions (KNN), and a document management platform with Django, a REST API and M-Files.",
-  },
-];
-
-const education = [
-  { place: "École Centrale de Lyon", dates: "2026 to 2027", text: "Engineering degree, final year. Computer science (AI, data, DevOps) with supply chain and business performance." },
-  { place: "École Centrale Casablanca", dates: "2023 to 2025", text: "Data science and digital transformation. Stochastic processes, statistics, operations research, PDEs." },
-  { place: "Preparatory classes, MPSI/MP", dates: "2021 to 2023", text: "Mathematics and physics, Ouagadougou." },
-];
-
-const tools = [
-  ["Modelling", "Python, R, scikit-learn, XGBoost, PyTorch, Keras, time series, statistics"],
-  ["Language models", "Gemini, Claude, OpenAI, Qwen, Mistral, Hugging Face, RAG, tool calling, fine-tuning, evaluation"],
-  ["Production", "FastAPI, Flask, Django, Next.js, Docker, Git, Linux, GCP, AWS"],
-  ["Data", "SQL, PostgreSQL, Supabase, Neo4j, IBM DataStage, Power BI, Excel (VBA)"],
-];
-
-export function Home({ lens }: { lens: Lens }) {
+export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: string }) {
   return (
     <>
-      <Header />
+      <Header lang={lang} other={other} />
       <main>
-        <section className="wrap pt-10 pb-12 md:pt-16 md:pb-16">
-          <p className="text-lg text-slate">{lens.title}</p>
-          <h1 className="mt-4 max-w-[19ch] text-[2.6rem] md:text-7xl">{lens.headline}</h1>
-          <div className="mt-7 flex flex-col gap-7 md:mt-9 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-xl text-lg md:text-xl">{lens.intro}</p>
-            <div className="flex gap-3">
-              <a href="#work" className="btn btn-solid">See the work</a>
-              <TrackedLink event="CV English" href={lens.cv} className="btn btn-line">CV (PDF)</TrackedLink>
-            </div>
+        <section className="wrap pt-8 pb-14 md:pt-16 md:pb-20">
+          <h1 className="text-[2.75rem] md:text-7xl">{site.name}</h1>
+          <p className="mt-3 font-serif text-2xl text-slate md:text-3xl">{lens.title[lang]}</p>
+          <p className="mt-6 max-w-2xl md:text-lg">{lens.intro[lang]}</p>
+          <div className="mt-7 flex gap-3">
+            <a href="#projects" className="btn btn-solid">{ui.seeProjects[lang]}</a>
+            <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-line">{ui.cv[lang]}</TrackedLink>
           </div>
         </section>
 
-        <SmoothingLab />
-
-        <section id="work" className="wrap pt-20 md:pt-28">
-          <h2 className="text-4xl md:text-5xl">Work</h2>
-          <div className="mt-10 grid gap-16 md:mt-14 md:gap-20">
+        <section id="projects" className="wrap">
+          <h2 className="text-3xl md:text-5xl">{ui.projects[lang]}</h2>
+          <div className="mt-6 md:mt-8">
             {lens.work.map((slug) => {
               const p = projects[slug];
               return (
-                <article key={slug} className="grid gap-6 md:grid-cols-2 md:items-center md:gap-14">
-                  <ProjectFigure slug={slug} />
+                <article key={slug} className="grid gap-x-12 gap-y-5 border-t border-line py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:py-12">
                   <div>
-                    <h3 className="text-[1.75rem] md:text-4xl">{p.title}</h3>
-                    <p className="mt-2 text-slate">{p.context}</p>
-                    <p className="mt-4 max-w-lg">{p.summary}</p>
+                    <ProjectFigure slug={slug} />
                     {p.result && (
                       <p className="num mt-4 flex items-baseline gap-3">
-                        <span className="font-serif text-3xl">{p.result.value}</span>
-                        <span className="text-slate">{p.result.meaning}</span>
+                        <span className="shrink-0 font-serif text-4xl">{p.result.value[lang]}</span>
+                        <span className="text-slate">{p.result.label[lang]}</span>
                       </p>
                     )}
-                    <Link href={p.href} className="link mt-4 inline-block py-1 font-semibold">{p.cta}</Link>
+                  </div>
+                  <div>
+                    <h3 className="text-[1.65rem] md:text-[2.1rem]">{p.title[lang]}</h3>
+                    <p className="num mt-2 text-slate">{p.context[lang]}</p>
+                    <p className="mt-4"><span className="font-semibold">{ui.goal[lang]}{lang === "fr" ? " : " : ": "}</span>{p.goal[lang]}</p>
+                    <ul className="points num mt-3">{p.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
+                    <p className="mt-4 text-slate"><span className="font-semibold text-ink">{ui.tools[lang]}{lang === "fr" ? " : " : ": "}</span>{p.tools[lang]}</p>
+                    {p.detail && <Link href={projectPath(lang, slug)} className="link mt-3 inline-block py-1 font-semibold">{(slug === "goldratt" ? ui.play : ui.detail)[lang]}</Link>}
                   </div>
                 </article>
               );
             })}
           </div>
 
-          <h3 className="mt-20 text-3xl">Other projects</h3>
-          <ul className="mt-6 grid gap-x-14 gap-y-8 md:grid-cols-2">
-            {otherWork.map((o) => (
-              <li key={o.title}>
-                <p className="font-semibold">{o.title}</p>
-                <p className="mt-1">{o.text}</p>
-                <p className="num text-slate">{o.year}</p>
+          <h3 className="border-t border-line pt-9 text-2xl md:text-3xl">{ui.others[lang]}</h3>
+          <ul className="mt-6 grid gap-x-14 gap-y-7 md:grid-cols-2">
+            {otherProjects.map((o) => (
+              <li key={o.title.en}>
+                <h4 className="font-semibold">{o.title[lang]}</h4>
+                <p className="num mt-1">{o.text[lang]}</p>
+                <p className="mt-1 text-slate">{o.tools[lang]}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="experience" className="wrap pt-20 md:pt-28">
-          <h2 className="text-4xl md:text-5xl">Experience</h2>
-          <div className="mt-8 border-b border-line md:mt-10">
+        <section id="experience" className="wrap pt-16 md:pt-24">
+          <h2 className="text-3xl md:text-5xl">{ui.experience[lang]}</h2>
+          <div className="mt-6 border-b border-line md:mt-8">
             {experience.map((e) => (
-              <article key={e.place} className="grid gap-x-14 gap-y-3 border-t border-line py-7 md:grid-cols-[1fr_1.4fr]">
+              <article key={e.place} className="grid gap-x-12 gap-y-3 border-t border-line py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                 <div>
-                  <h3 className="text-2xl">{e.place}</h3>
-                  <p className="mt-1">{e.role}</p>
-                  <p className="num text-slate">{e.dates}</p>
+                  <h3 className="text-2xl" translate="no">{e.place}</h3>
+                  <p className="mt-1">{e.role[lang]}</p>
+                  <p className="num text-slate">{e.dates[lang]}</p>
                 </div>
-                <div>
-                  <p>{e.text}</p>
-                  {e.href && <Link href={e.href} className="link mt-2 inline-block py-1">{e.link}</Link>}
-                </div>
+                <ul className="points num">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="wrap grid gap-14 pt-20 md:grid-cols-2 md:pt-28">
+        <section className="wrap grid gap-x-14 gap-y-12 pt-16 md:grid-cols-2 md:pt-24">
           <div>
-            <h2 className="text-3xl md:text-4xl">Education</h2>
-            <ul className="mt-6 grid gap-6">
+            <h2 className="text-2xl md:text-3xl">{ui.education[lang]}</h2>
+            <ul className="mt-5 grid gap-5">
               {education.map((e) => (
                 <li key={e.place}>
-                  <p className="font-semibold">{e.place}</p>
-                  <p className="num text-slate">{e.dates}</p>
-                  <p className="mt-1 max-w-md">{e.text}</p>
+                  <p className="flex flex-wrap justify-between gap-x-4"><span className="font-semibold" translate="no">{e.place}</span><span className="num text-slate">{e.dates}</span></p>
+                  <p className="mt-1">{e.text[lang]}</p>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="text-3xl md:text-4xl">Tools</h2>
-            <dl className="mt-6 grid gap-4">
-              {tools.map(([k, v]) => (<div key={k}><dt className="font-semibold">{k}</dt><dd>{v}</dd></div>))}
+            <h2 className="text-2xl md:text-3xl">{ui.skills[lang]}</h2>
+            <dl className="mt-5 grid gap-4">
+              {skills.map((s) => <div key={s.title.en}><dt className="font-semibold">{s.title[lang]}</dt><dd>{s.text[lang]}</dd></div>)}
             </dl>
           </div>
           <div>
-            <h2 className="text-3xl md:text-4xl">Competitions</h2>
-            <ul className="mt-6 grid gap-2">
-              <li>African Fintech Hackathon, Mastercard jury</li>
-              <li>Strategy Consulting Hackathon, BCG jury</li>
-              <li>L&apos;Oréal Brandstorm 2025</li>
-            </ul>
+            <h2 className="text-2xl md:text-3xl">{ui.competitions[lang]}</h2>
+            <dl className="mt-5 grid gap-4">
+              {competitions.map((c) => <div key={c.title.en}><dt className="font-semibold">{c.title[lang]}</dt><dd className="num">{c.text[lang]}</dd></div>)}
+            </dl>
           </div>
           <div>
-            <h2 className="text-3xl md:text-4xl">Certificates and languages</h2>
-            <ul className="mt-6 grid gap-2">
-              <li>IBM Data Science, IBM Data Analyst</li>
-              <li>Google Project Management</li>
-              <li>French (DALF C1), English (C1)</li>
-            </ul>
+            <h2 className="text-2xl md:text-3xl">{ui.certificates[lang]}</h2>
+            <ul className="mt-5 grid gap-1.5">{certificates[lang].map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
         </section>
       </main>
-      <Contact resume={lens.cv} />
+      <Contact lang={lang} cv={lens.cv[lang]} />
     </>
   );
 }
