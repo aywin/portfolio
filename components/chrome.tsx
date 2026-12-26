@@ -28,7 +28,7 @@ export function Contact({ lang, cv }: { lang: Lang; cv: string }) {
     <footer id="contact" className="mt-20 bg-ink text-white md:mt-28">
       <div className="wrap py-12 md:py-16">
         <h2 className="text-3xl md:text-4xl">{ui.contact[lang]}</h2>
-        <p className="mt-3 text-[#d5dcea]">{ui.availability[lang]}</p>
+        <p className="mt-3 text-[#d3d8e2]">{ui.availability[lang]}</p>
         <ul className="mt-6 flex flex-col gap-x-10 gap-y-1 md:flex-row md:flex-wrap">
           <li><TrackedLink event="Email" href={`mailto:${site.email}`} className="inline-block py-2 break-all underline underline-offset-4 focus-visible:outline-white">{site.email}</TrackedLink></li>
           {links.map(([label, href, event]) => (

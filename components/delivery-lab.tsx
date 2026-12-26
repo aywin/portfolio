@@ -39,7 +39,7 @@ export function DeliveryLab({ lang }: { lang: Lang }) {
             ))}
           </div>
         </fieldset>
-        <p className="num" aria-live="polite"><span className="font-serif text-5xl text-error md:text-6xl">{mape}</span><br />{t.error}</p>
+        <p className="num" aria-live="polite"><span className="font-serif text-4xl text-error md:text-5xl">{mape}</span><br />{t.error}</p>
       </div>
 
       <p className="mt-7 mb-2 text-slate">{t.test}</p>
@@ -47,18 +47,18 @@ export function DeliveryLab({ lang }: { lang: Lang }) {
         {/* Bars broken like the squares of a chocolate bar. */}
         {test.map((v, i) => Array.from({ length: Math.ceil(v / 20) }, (_, k) => {
           const hi = Math.min(v, (k + 1) * 20 - 1.6);
-          return hi > k * 20 ? <rect key={`${i}-${k}`} x={x(i) - 8.2} width="16.4" y={y(hi)} height={r(((hi - k * 20) / top) * H)} fill="#8a4b2c" /> : null;
+          return hi > k * 20 ? <rect key={`${i}-${k}`} x={x(i) - 8.2} width="16.4" y={y(hi)} height={r(((hi - k * 20) / top) * H)} fill="var(--bar)" /> : null;
         }))}
-        <polyline points={m.test.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="var(--color-error)" strokeWidth="3.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <polyline points={m.test.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke="var(--color-error)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="mt-3 flex gap-6">
-        <span className="flex items-center gap-2"><span className="size-3.5 bg-[#8a4b2c]" />{t.real}</span>
+        <span className="flex items-center gap-2"><span className="size-3.5 bg-(--bar)" />{t.real}</span>
         <span className="flex items-center gap-2"><span className="h-1 w-6 bg-error" />{t.model}</span>
       </div>
 
       <p className="mt-7 mb-2 text-slate">{t.history}</p>
       <svg viewBox={`0 0 ${W} 90`} preserveAspectRatio="none" className="h-16 w-full md:h-20" aria-hidden="true">
-        <polygon points={`0,90 ${history.map((v, i) => `${hx(i)},${hy(v)}`).join(" ")} ${W},90`} fill="#8a4b2c" />
+        <polygon points={`0,90 ${history.map((v, i) => `${hx(i)},${hy(v)}`).join(" ")} ${W},90`} fill="var(--bar)" />
       </svg>
       <figcaption className="mt-4 text-slate">{t.note}</figcaption>
     </figure>

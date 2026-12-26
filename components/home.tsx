@@ -11,7 +11,7 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
       <Header lang={lang} other={other} />
       <main>
         <section className="wrap pt-8 pb-10 md:pt-16 md:pb-14">
-          <h1 className="text-[3.2rem] md:text-[7.5rem]">{site.name}</h1>
+          <h1 className="text-[2.9rem] md:text-8xl">{site.name}</h1>
           <div className="mt-5 flex flex-col gap-6 md:mt-8 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-serif text-2xl md:text-3xl">{lens.title[lang]}</p>
@@ -21,33 +21,38 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
           </div>
         </section>
 
-        <nav id="projects" aria-label={ui.projects[lang]} className="grid md:grid-cols-5">
-          {lens.work.map((slug) => (
-            <a key={slug} href={`#${slug}`} className={`world-${slug} group flex items-baseline justify-between gap-4 px-5 py-4 md:h-56 md:flex-col md:items-start md:px-6 md:py-6`}>
-              <span className="font-serif text-2xl underline-offset-4 group-hover:underline md:text-3xl">{projects[slug].short[lang]}</span>
-              <span className="text-right text-slate md:text-left">{projects[slug].client}</span>
-            </a>
-          ))}
+        <nav id="projects" aria-label={ui.projects[lang]} className="wrap">
+          <ul className="border-b border-line">
+            {lens.work.map((slug) => {
+              const p = projects[slug];
+              return (
+                <li key={slug} className="border-t border-line">
+                  <a href={`#${slug}`} className="group grid gap-x-8 py-3.5 md:grid-cols-[4fr_3fr_4fr] md:items-baseline md:py-4">
+                    <span className="font-serif text-xl underline-offset-4 group-hover:underline md:text-2xl">{p.short[lang]}</span>
+                    <span className="text-slate">{p.client}</span>
+                    <span className="num">{p.proof[lang]}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
         {lens.work.map((slug) => {
           const p = projects[slug];
           return (
-            <section key={slug} id={slug} className={`world-${slug}`}>
-              <div className="wrap py-12 md:py-20">
-                <h2 className="max-w-[24ch] text-[2.3rem] md:text-6xl">{p.title[lang]}</h2>
-                <p className="mt-4 max-w-2xl md:text-xl">{p.goal[lang]}</p>
-                <div className="mt-9 md:mt-12"><Visual slug={slug} lang={lang} /></div>
-                <div className="num mt-9 grid gap-x-12 gap-y-6 border-t border-line pt-7 md:mt-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                  <div>
-                    {p.result && <p className="mb-4 flex items-baseline gap-3"><span className="shrink-0 font-serif text-5xl">{p.result.value[lang]}</span><span>{p.result.label[lang]}</span></p>}
-                    <p className="text-slate">{p.context[lang]}</p>
-                  </div>
-                  <div>
-                    <ul className="points">{p.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
-                    <p className="mt-4 text-slate">{p.tools[lang]}</p>
-                    {p.detail && <Link href={projectPath(lang, slug)} className="link mt-3 inline-block py-1 font-semibold">{ui.detail[lang]}</Link>}
-                  </div>
+            <section key={slug} id={slug} className="wrap pt-16 md:pt-28">
+              <h2 className="max-w-[28ch] text-[1.9rem] md:text-[2.75rem]">{p.title[lang]}</h2>
+              <p className="num mt-2 text-slate">{p.context[lang]}</p>
+              <p className="mt-4 max-w-2xl md:text-lg">{p.goal[lang]}</p>
+              <div className={`panel panel-${slug} mt-7 p-5 md:mt-9 md:p-9`}><Visual slug={slug} lang={lang} /></div>
+              <div className="num mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2">
+                {p.result
+                  ? <p className="flex items-baseline gap-3"><span className="shrink-0 font-serif text-4xl">{p.result.value[lang]}</span><span>{p.result.label[lang]}</span></p>
+                  : <ul className="points">{p.points[lang].slice(0, p.detail ? 2 : 4).map((x) => <li key={x}>{x}</li>)}</ul>}
+                <div>
+                  <p className="text-slate">{p.tools[lang]}</p>
+                  {p.detail && <Link href={projectPath(lang, slug)} className="link mt-2 inline-block py-1 font-semibold">{ui.detail[lang]}</Link>}
                 </div>
               </div>
             </section>

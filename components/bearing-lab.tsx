@@ -80,16 +80,16 @@ export function BearingLab({ lang }: { lang: Lang }) {
       </fieldset>
       <div className="mt-7 grid items-center gap-x-12 gap-y-7 md:grid-cols-[17rem_1fr] lg:grid-cols-[21rem_1fr]">
         <svg viewBox="0 0 220 220" className="mx-auto w-60 md:w-full" role="img" aria-label={`${t.pick} : ${t.states[state]}`}>
-          <circle cx="110" cy="110" r="99" fill="none" stroke={ink} strokeWidth="16" />
+          <circle cx="110" cy="110" r="99" fill="none" stroke={ink} strokeWidth="12" />
           {has("outer") && <path d="M96 11.5 L104 23 L112 9 L120 23 L125 12" fill="none" stroke={red} strokeWidth="7" strokeLinejoin="round" />}
-          <g className="turning" style={{ animationDuration: `${6 / CAGE}s` }}>
+          <g className="turning" style={{ animationDuration: `${14 / CAGE}s` }}>
             {Array.from({ length: BALLS }, (_, i) => {
               const a = (i / BALLS) * 2 * Math.PI, bad = i === 0 && state === "ball";
-              return <circle key={i} cx={r(110 + 71 * Math.cos(a))} cy={r(110 + 71 * Math.sin(a))} r="17" fill={bad ? red : "var(--color-paper)"} stroke={bad ? red : ink} strokeWidth="5" />;
+              return <circle key={i} cx={r(110 + 71 * Math.cos(a))} cy={r(110 + 71 * Math.sin(a))} r="17" fill={bad ? red : "var(--color-paper)"} stroke={bad ? red : ink} strokeWidth="3.5" />;
             })}
           </g>
-          <g className="turning" style={{ animationDuration: "6s" }}>
-            <circle cx="110" cy="110" r="42" fill="none" stroke={ink} strokeWidth="16" />
+          <g className="turning" style={{ animationDuration: "14s" }}>
+            <circle cx="110" cy="110" r="42" fill="none" stroke={ink} strokeWidth="12" />
             {has("inner") && <path d="M98 62 L104 72 L110 61 L116 72 L122 62" fill="none" stroke={red} strokeWidth="7" strokeLinejoin="round" />}
             <path d="M110 80V92" stroke={ink} strokeWidth="6" />
           </g>

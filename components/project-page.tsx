@@ -15,19 +15,13 @@ export function ProjectPage({ slug, lang }: { slug: Slug; lang: Lang }) {
     <>
       <Header lang={lang} other={projectPath(lang === "fr" ? "en" : "fr", slug)} />
       <main>
-        <div className={`world-${slug}`}>
-          <div className="wrap py-10 md:py-16">
-            <h1 className="max-w-[24ch] text-[2.3rem] md:text-6xl">{p.title[lang]}</h1>
-            <p className="mt-4 max-w-2xl md:text-xl">{p.goal[lang]}</p>
-            <div className="mt-9 md:mt-12"><Visual slug={slug} lang={lang} /></div>
-          </div>
-        </div>
-        <div className="wrap">
-        <div className="num flex flex-col gap-x-12 gap-y-3 py-9 md:flex-row md:items-baseline md:justify-between">
-          {p.result && <p className="flex items-baseline gap-3"><span className="shrink-0 font-serif text-5xl">{p.result.value[lang]}</span><span>{p.result.label[lang]}</span></p>}
-          <p className="text-slate">{p.context[lang]}</p>
-        </div>
-        <div className="grid gap-x-12 gap-y-8 border-t border-line pt-8 md:grid-cols-3">
+        <div className="wrap pt-8 md:pt-14">
+        <h1 className="max-w-[28ch] text-[2.1rem] md:text-[3.25rem]">{p.title[lang]}</h1>
+        <p className="num mt-3 text-slate">{p.context[lang]}</p>
+        <p className="mt-5 max-w-2xl md:text-lg">{p.goal[lang]}</p>
+        <div className={`panel panel-${slug} mt-8 p-5 md:mt-10 md:p-9`}><Visual slug={slug} lang={lang} /></div>
+        {p.result && <p className="num mt-7 flex items-baseline gap-3"><span className="shrink-0 font-serif text-4xl md:text-5xl">{p.result.value[lang]}</span><span>{p.result.label[lang]}</span></p>}
+        <div className="grid gap-x-12 mt-9 gap-y-8 border-t border-line pt-8 md:grid-cols-3">
           {p.detail?.map((d) => (
             <section key={d.title.en}>
               <h2 className="text-2xl">{d.title[lang]}</h2>

@@ -11,6 +11,8 @@ export type Project = {
   /** Used in the opening index. */
   short: T;
   client: string;
+  /** One line of proof in the opening index. */
+  proof: T;
   title: T;
   context: T;
   goal: T;
@@ -26,6 +28,7 @@ export const projects: Record<Slug, Project> = {
     slug: "aiguebelle",
     short: { fr: "Livraisons de chocolat", en: "Chocolate deliveries" },
     client: "Aiguebelle",
+    proof: { fr: "16 % de MAPE, outil en production", en: "16% MAPE, tool in production" },
     title: { fr: "Modélisation des livraisons de chocolat", en: "Modelling chocolate deliveries" },
     context: { fr: "Aiguebelle, industrie agroalimentaire. Stage, avril à juillet 2025", en: "Aiguebelle, food manufacturing. Internship, April to July 2025" },
     goal: { fr: "Modéliser les livraisons pour appuyer les décisions de la direction.", en: "Model deliveries to support management decisions." },
@@ -74,6 +77,7 @@ export const projects: Record<Slug, Project> = {
     slug: "processmate",
     short: { fr: "Procédures bancaires", en: "Banking procedures" },
     client: "TNP Consultants",
+    proof: { fr: "85 % de précision, environ 90 % de rappel", en: "85% precision, about 90% recall" },
     title: { fr: "Cartographie automatique des procédures bancaires", en: "Automated mapping of banking procedures" },
     context: { fr: "ProcessMate, TNP Consultants. Année de césure, août 2025 à août 2026", en: "ProcessMate, TNP Consultants. Gap year, August 2025 to August 2026" },
     goal: { fr: "Accélérer la formalisation des procédures bancaires en gardant la conformité.", en: "Speed up the documentation of banking procedures while keeping compliance." },
@@ -122,6 +126,7 @@ export const projects: Record<Slug, Project> = {
     slug: "bearings",
     short: { fr: "Roulements de trains", en: "Train bearings" },
     client: "SIANA",
+    proof: { fr: "Données réelles, modèles SVM et CNN", en: "Real data, SVM and CNN models" },
     title: { fr: "Diagnostic des défauts de roulements de trains", en: "Fault diagnosis on train bearings" },
     context: { fr: "Projet de recherche avec SIANA, équipe de cinq. Septembre 2024 à janvier 2025", en: "Research project with SIANA, team of five. September 2024 to January 2025" },
     goal: { fr: "Détecter un défaut et identifier son type à partir des signaux de capteurs.", en: "Detect a fault and identify its type from sensor signals." },
@@ -169,6 +174,7 @@ export const projects: Record<Slug, Project> = {
     slug: "open-banking",
     short: { fr: "Open Banking", en: "Open Banking" },
     client: "Attijariwafa Bank",
+    proof: { fr: "Benchmark, sondage, stratégie", en: "Benchmark, survey, strategy" },
     title: { fr: "Stratégie d’intégration de l’Open Banking au Maroc", en: "Open Banking integration strategy in Morocco" },
     context: { fr: "Projet innovation, Attijariwafa Bank. Novembre 2024 à janvier 2025", en: "Innovation project, Attijariwafa Bank. November 2024 to January 2025" },
     goal: { fr: "Définir comment Attijariwafa Bank peut mieux se positionner, et quels services proposer.", en: "Define how Attijariwafa Bank can position itself better, and which services to offer." },
@@ -193,6 +199,7 @@ export const projects: Record<Slug, Project> = {
     slug: "goldratt",
     short: { fr: "Flux et goulots", en: "Flow and bottlenecks" },
     client: "Centrale Lyon",
+    proof: { fr: "Simulation jouable en ligne", en: "Playable online simulation" },
     title: { fr: "Simulation du jeu de dés de Goldratt", en: "Goldratt dice game simulation" },
     context: { fr: "Théorie des contraintes, Centrale Lyon. Novembre 2026", en: "Theory of Constraints, Centrale Lyon. November 2026" },
     goal: { fr: "Montrer l’effet de la variabilité sur les stocks et le débit d’une ligne.", en: "Show how variability affects stock and throughput on a line." },

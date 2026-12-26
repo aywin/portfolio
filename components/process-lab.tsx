@@ -42,10 +42,9 @@ export function ProcessLab({ lang }: { lang: Lang }) {
   const [on, setOn] = useState<Id>("declare");
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true); }, []);
   useEffect(() => {
     if (!playing) return;
-    const timer = setInterval(() => setOn((x) => order[(order.indexOf(x) + 1) % order.length]), 1700);
+    const timer = setInterval(() => setOn((x) => order[(order.indexOf(x) + 1) % order.length]), 2400);
     return () => clearInterval(timer);
   }, [playing]);
   const pick = (id: Id) => { setPlaying(false); setOn(id); };
@@ -56,9 +55,9 @@ export function ProcessLab({ lang }: { lang: Lang }) {
     const cut = Math.ceil(words.length / 2);
     return (
       <g onClick={() => pick(id)} className="cursor-pointer">
-        <rect x={x} y={y} width="112" height="58" rx="9" fill={hit(id) ? "var(--color-error)" : "var(--color-mist)"} stroke={hit(id) ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
+        <rect x={x} y={y} width="112" height="58" rx="9" fill={hit(id) ? "var(--mark)" : "var(--color-mist)"} stroke={hit(id) ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
         {[words.slice(0, cut).join(" "), words.slice(cut).join(" ")].map((l, i) => (
-          <text key={i} x={x + 56} y={y + 25 + i * 17} textAnchor="middle" fontSize="14.5" fontWeight="550" fill={hit(id) ? "#0c2b22" : "var(--color-ink)"}>{l}</text>
+          <text key={i} x={x + 56} y={y + 25 + i * 17} textAnchor="middle" fontSize="14.5" fontWeight="550" fill="var(--color-ink)">{l}</text>
         ))}
       </g>
     );
@@ -67,7 +66,7 @@ export function ProcessLab({ lang }: { lang: Lang }) {
   return (
     <figure>
       <div className="grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col bg-[#061a14] p-4 md:p-6">
+        <div className="flex flex-col bg-mist p-4 md:p-6">
           <div className="flex gap-5" role="tablist">
             {(["code", "doc"] as const).map((k) => (
               <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`cursor-pointer border-b-2 py-1.5 ${tab === k ? "border-error font-semibold" : "border-transparent text-slate"}`}>{t.tabs[k]}</button>
@@ -76,13 +75,13 @@ export function ProcessLab({ lang }: { lang: Lang }) {
           {tab === "code" ? (
             <div className="mt-4 overflow-x-auto font-mono text-[0.82rem] leading-[1.9] md:text-[0.95rem]">
               {code.map(([id, line], i) => (
-                <div key={i} onClick={() => id && pick(id)} className={`px-1 whitespace-pre ${hit(id) ? "bg-error text-[#0c2b22]" : id ? "cursor-pointer text-[#8fe3b6]" : "text-[#5f9c84]"}`}>{line}</div>
+                <div key={i} onClick={() => id && pick(id)} className={`px-1 whitespace-pre ${hit(id) ? "bg-(--mark)" : id ? "cursor-pointer" : "text-slate"}`}>{line}</div>
               ))}
             </div>
           ) : (
-            <div className="mt-4 bg-[#fffdf6] p-5 text-[#1d1d1a] md:p-6">
+            <div className="mt-5">
               <p className="mb-3 font-serif text-xl">{t.title}</p>
-              <p className="leading-8">{order.map((id) => <span key={id}><span onClick={() => pick(id)} className={`cursor-pointer px-0.5 ${hit(id) ? "bg-[#ffd34d]" : ""}`}>{t.doc[id]}</span> </span>)}</p>
+              <p className="leading-8">{order.map((id) => <span key={id}><span onClick={() => pick(id)} className={`cursor-pointer px-0.5 ${hit(id) ? "bg-(--mark)" : ""}`}>{t.doc[id]}</span> </span>)}</p>
             </div>
           )}
         </div>
@@ -99,7 +98,7 @@ export function ProcessLab({ lang }: { lang: Lang }) {
             <circle cx="22" cy="95" r="13" fill="none" stroke="var(--color-ink)" strokeWidth="2" />
             {box("declare", 58, 66)}
             <g onClick={() => pick("known")} className="cursor-pointer">
-              <path d="M228 63L260 95L228 127L196 95Z" fill={hit("known") ? "var(--color-error)" : "var(--color-mist)"} stroke={hit("known") ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
+              <path d="M228 63L260 95L228 127L196 95Z" fill={hit("known") ? "var(--mark)" : "var(--color-mist)"} stroke={hit("known") ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
               <text x="228" y="48" textAnchor="middle" fontSize="14.5" fontWeight="550" fill={hit("known") ? "var(--color-error)" : "var(--color-ink)"}>{t.label.known}</text>
             </g>
             <text x="280" y="86" textAnchor="middle" fontSize="13" fill="var(--color-slate)">{t.yes}</text>
@@ -113,7 +112,7 @@ export function ProcessLab({ lang }: { lang: Lang }) {
             <circle cx="90" cy="17" r="12" fill="none" stroke="var(--color-ink)" strokeWidth="2" />
             {box("declare", 34, 46)}
             <g onClick={() => pick("known")} className="cursor-pointer">
-              <path d="M90 124L122 156L90 188L58 156Z" fill={hit("known") ? "var(--color-error)" : "var(--color-mist)"} stroke={hit("known") ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
+              <path d="M90 124L122 156L90 188L58 156Z" fill={hit("known") ? "var(--mark)" : "var(--color-mist)"} stroke={hit("known") ? "var(--color-error)" : "var(--color-ink)"} strokeWidth="2" />
               <text x="130" y="143" fontSize="14.5" fontWeight="550" fill={hit("known") ? "var(--color-error)" : "var(--color-ink)"}>{t.label.known}</text>
             </g>
             <text x="98" y="205" fontSize="13" fill="var(--color-slate)">{t.yes}</text>
