@@ -66,7 +66,7 @@ export function ProcessLab({ lang }: { lang: Lang }) {
   return (
     <figure>
       <div className="grid gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col bg-mist p-4 md:p-6">
+        <div className="flex flex-col rounded-lg bg-mist p-4 md:p-6">
           <div className="flex gap-5" role="tablist">
             {(["code", "doc"] as const).map((k) => (
               <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`cursor-pointer border-b-2 py-1.5 ${tab === k ? "border-error font-semibold" : "border-transparent text-slate"}`}>{t.tabs[k]}</button>
@@ -80,13 +80,13 @@ export function ProcessLab({ lang }: { lang: Lang }) {
             </div>
           ) : (
             <div className="mt-5">
-              <p className="mb-3 font-serif text-xl">{t.title}</p>
+              <p className="mb-3 font-bold tracking-tight text-xl">{t.title}</p>
               <p className="leading-8">{order.map((id) => <span key={id}><span onClick={() => pick(id)} className={`cursor-pointer px-0.5 ${hit(id) ? "bg-(--mark)" : ""}`}>{t.doc[id]}</span> </span>)}</p>
             </div>
           )}
         </div>
 
-        <div className="flex flex-col bg-mist p-4 md:p-6">
+        <div className="flex flex-col rounded-lg bg-mist p-4 md:p-6">
           <div className="flex items-center justify-between gap-4">
             <p className="font-semibold">{t.out}</p>
             <button onClick={() => setPlaying(!playing)} className="link cursor-pointer py-1.5">{playing ? t.pause : t.play}</button>

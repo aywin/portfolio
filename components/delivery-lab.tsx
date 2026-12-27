@@ -39,7 +39,7 @@ export function DeliveryLab({ lang }: { lang: Lang }) {
             ))}
           </div>
         </fieldset>
-        <p className="num" aria-live="polite"><span className="font-serif text-4xl text-error md:text-5xl">{mape}</span><br />{t.error}</p>
+        <p className="num" aria-live="polite"><span className="font-bold tracking-tight text-4xl text-error md:text-5xl">{mape}</span><br />{t.error}</p>
       </div>
 
       <p className="mt-7 mb-2 text-slate">{t.test}</p>

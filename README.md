@@ -18,4 +18,4 @@ npm run dev
 
 Versions par type de candidature : `/ai`, `/finance`, `/supply-chain`, `/conseil`, et les mêmes sous `/en`. L'ordre des projets, l'introduction et le CV changent, les faits restent les mêmes.
 
-Polices : TeX Gyre Pagella (GUST Font License), Instrument Sans (SIL Open Font License).
+Polices : Instrument Sans (SIL Open Font License), TeX Gyre Pagella pour l'image de partage (GUST Font License).

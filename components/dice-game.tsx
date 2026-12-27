@@ -120,9 +120,9 @@ export function DiceGame({ lang }: { lang: Lang }) {
             <p className="mt-2 text-base text-slate">{t.caption}</p>
           </div>
           <dl className="num grid grid-cols-3 gap-4 md:grid-cols-1" aria-live="polite">
-            <div><dt className="text-slate">{t.done} ({rounds} {t.days})</dt><dd className="font-serif text-3xl">{done}</dd></div>
-            <div><dt className="text-slate">{t.gap}</dt><dd className={`font-serif text-3xl ${done < expected ? "text-error" : ""}`}>{rounds ? `${done - expected > 0 ? "+" : ""}${(done - expected).toFixed(1).replace(".0", "").replace(".", lang === "fr" ? "," : ".").replace("-", "\u2212")}` : "0"}</dd></div>
-            <div><dt className="text-slate">{t.stuck}</dt><dd className="font-serif text-3xl">{waiting}</dd></div>
+            <div><dt className="text-slate">{t.done} ({rounds} {t.days})</dt><dd className="font-bold tracking-tight text-3xl">{done}</dd></div>
+            <div><dt className="text-slate">{t.gap}</dt><dd className={`font-bold tracking-tight text-3xl ${done < expected ? "text-error" : ""}`}>{rounds ? `${done - expected > 0 ? "+" : ""}${(done - expected).toFixed(1).replace(".0", "").replace(".", lang === "fr" ? "," : ".").replace("-", "\u2212")}` : "0"}</dd></div>
+            <div><dt className="text-slate">{t.stuck}</dt><dd className="font-bold tracking-tight text-3xl">{waiting}</dd></div>
           </dl>
         </div>
       </div>

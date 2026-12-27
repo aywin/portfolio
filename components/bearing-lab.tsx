@@ -111,7 +111,7 @@ export function BearingLab({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      <p className="mt-6 min-h-[3.2em] max-w-3xl font-serif text-xl md:min-h-0 md:text-2xl" aria-live="polite">{t.say[state]}</p>
+      <p className="mt-6 min-h-[3.2em] max-w-3xl font-bold tracking-tight text-xl md:min-h-0 md:text-2xl" aria-live="polite">{t.say[state]}</p>
       <figcaption className="mt-4 text-slate">{t.note}</figcaption>
     </figure>
   );

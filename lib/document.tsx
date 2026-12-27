@@ -4,16 +4,12 @@ import localFont from "next/font/local";
 import { general, projects, type Lens, type Slug } from "./content";
 import { homePath, projectPath, site, type Lang } from "./site";
 
-const pagella = localFont({
-  variable: "--font-pagella",
-  src: [{ path: "../fonts/Pagella-regular.woff2", weight: "400" }],
-});
 const instrument = localFont({ variable: "--font-instrument", src: "../fonts/InstrumentSans.woff2", weight: "400 700" });
 
 /** One root layout per language, so <html lang> is right and browsers do not translate the page. */
 export function Document({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} translate="no" className={`${pagella.variable} ${instrument.variable}`} data-scroll-behavior="smooth">
+    <html lang={lang} translate="no" className={instrument.variable} data-scroll-behavior="smooth">
       <body>
         {children}
         <Analytics />

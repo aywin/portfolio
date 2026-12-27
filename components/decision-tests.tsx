@@ -13,7 +13,7 @@ const text = {
 export function DecisionTests({ lang }: { lang: Lang }) {
   const t = text[lang];
   return (
-    <figure className="bg-mist p-5 md:p-8">
+    <figure className="rounded-2xl bg-mist p-5 md:p-8">
       <p className="mb-5"><span className="font-semibold">{t.lead}</span> {t.legend} <span className="font-semibold text-error">{t.red}</span></p>
       <dl className="grid gap-5">
         {runs.map((r) => (
@@ -22,7 +22,7 @@ export function DecisionTests({ lang }: { lang: Lang }) {
             <dd className="flex flex-wrap gap-1" aria-hidden="true">
               {Array.from({ length: r.total }, (_, i) => <span key={i} className={`size-3.5 ${i < r.right ? "bg-ink" : "bg-error"}`} />)}
             </dd>
-            <dd className="num md:text-right"><span className="font-serif text-2xl">{r.right}</span> {t.of} {r.total}</dd>
+            <dd className="num md:text-right"><span className="font-bold tracking-tight text-2xl">{r.right}</span> {t.of} {r.total}</dd>
           </div>
         ))}
       </dl>

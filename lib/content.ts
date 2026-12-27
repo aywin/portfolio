@@ -8,16 +8,17 @@ export type Slug = "aiguebelle" | "processmate" | "bearings" | "open-banking" | 
 
 export type Project = {
   slug: Slug;
-  /** Used in the opening index. */
-  short: T;
+  /** Label of the demo tab. */
+  tab: T;
   client: string;
-  /** One line of proof in the opening index. */
-  proof: T;
   title: T;
+  /** Two sentences for the card on the home page. */
+  text: T;
+  tags: TL;
   context: T;
   goal: T;
-  points: TL;
-  result?: { value: T; label: T };
+  /** Measured facts, shown as tiles. */
+  facts?: { value: T; label: T }[];
   tools: T;
   /** Extra sections shown on the project page only. No sections means no page. */
   detail?: { title: T; items: TL }[];
@@ -26,27 +27,20 @@ export type Project = {
 export const projects: Record<Slug, Project> = {
   aiguebelle: {
     slug: "aiguebelle",
-    short: { fr: "Livraisons de chocolat", en: "Chocolate deliveries" },
+    tab: { fr: "Livraisons", en: "Deliveries" },
     client: "Aiguebelle",
-    proof: { fr: "16 % de MAPE, outil en production", en: "16% MAPE, tool in production" },
-    title: { fr: "Modélisation des livraisons de chocolat", en: "Modelling chocolate deliveries" },
+    title: { fr: "Les livraisons de chocolat, modélisées puis mises en production", en: "Chocolate deliveries, modelled then put into production" },
+    text: {
+      fr: "Les livraisons de 2021 à 2025 analysées, plusieurs modèles comparés, du lissage exponentiel à XGBoost. Le résultat est un outil avec API, interface et base de données, complété par des KPI pour la direction.",
+      en: "Deliveries from 2021 to 2025 analysed, several models compared, from exponential smoothing to XGBoost. The result is a tool with an API, an interface and a database, plus KPIs for management.",
+    },
+    tags: { fr: ["En production", "Séries temporelles", "Machine learning"], en: ["In production", "Time series", "Machine learning"] },
     context: { fr: "Aiguebelle, industrie agroalimentaire. Stage, avril à juillet 2025", en: "Aiguebelle, food manufacturing. Internship, April to July 2025" },
     goal: { fr: "Modéliser les livraisons pour appuyer les décisions de la direction.", en: "Model deliveries to support management decisions." },
-    points: {
-      fr: [
-        "Analyse des données 2021-2025 et construction des variables",
-        "Comparaison : lissage exponentiel, régression linéaire, Random Forest, XGBoost",
-        "Mise en production : API FastAPI, interface Next.js, base PostgreSQL",
-        "KPI sous Excel, classification ABC et suivi des coûts sous Power BI",
-      ],
-      en: [
-        "Analysis of 2021-2025 data and feature engineering",
-        "Benchmark: exponential smoothing, linear regression, Random Forest, XGBoost",
-        "In production: FastAPI back end, Next.js interface, PostgreSQL database",
-        "KPIs in Excel, ABC classification and cost tracking in Power BI",
-      ],
-    },
-    result: { value: { fr: "16 %", en: "16%" }, label: { fr: "de MAPE chez Aiguebelle, sur le jeu de test", en: "MAPE at Aiguebelle, on the test set" } },
+    facts: [
+      { value: { fr: "16 %", en: "16%" }, label: { fr: "MAPE sur le jeu de test", en: "MAPE on the test set" } },
+      { value: { fr: "2021-2025", en: "2021-2025" }, label: { fr: "données de livraison", en: "delivery data" } },
+    ],
     tools: { fr: "Python, scikit-learn, XGBoost, FastAPI, Next.js, PostgreSQL, Power BI, Excel (VBA, xlwings)", en: "Python, scikit-learn, XGBoost, FastAPI, Next.js, PostgreSQL, Power BI, Excel (VBA, xlwings)" },
     detail: [
       {
@@ -75,27 +69,21 @@ export const projects: Record<Slug, Project> = {
 
   processmate: {
     slug: "processmate",
-    short: { fr: "Procédures bancaires", en: "Banking procedures" },
+    tab: { fr: "COBOL vers carte", en: "COBOL to map" },
     client: "TNP Consultants",
-    proof: { fr: "85 % de précision, environ 90 % de rappel", en: "85% precision, about 90% recall" },
-    title: { fr: "Cartographie automatique des procédures bancaires", en: "Automated mapping of banking procedures" },
+    title: { fr: "Du code COBOL et des PDF transformés en cartes de procédures", en: "COBOL code and PDFs turned into process maps" },
+    text: {
+      fr: "Un orchestrateur et trois agents lisent des documents, des images et du code ancien, puis dessinent le processus en BPMN. Chaque résultat passe par des contrôles automatiques et une validation humaine.",
+      en: "An orchestrator and three agents read documents, images and legacy code, then draw the process in BPMN. Every result goes through automatic checks and human validation.",
+    },
+    tags: { fr: ["IA agentique", "LLM", "Évaluation"], en: ["Agentic AI", "LLM", "Evaluation"] },
     context: { fr: "ProcessMate, TNP Consultants. Année de césure, août 2025 à août 2026", en: "ProcessMate, TNP Consultants. Gap year, August 2025 to August 2026" },
     goal: { fr: "Accélérer la formalisation des procédures bancaires en gardant la conformité.", en: "Speed up the documentation of banking procedures while keeping compliance." },
-    points: {
-      fr: [
-        "Système multi-agents : documents, PDF, images, COBOL et WinDev convertis en BPMN",
-        "Un orchestrateur et trois agents : génération, analyse réglementaire, irritants",
-        "Contrôles par règles, tests automatisés et validation humaine",
-        "Ateliers et démonstrations devant des directeurs de banque",
-      ],
-      en: [
-        "Multi-agent system: documents, PDFs, images, COBOL and WinDev turned into BPMN",
-        "One orchestrator and three agents: generation, regulatory analysis, pain points",
-        "Rule-based checks, automated tests and human validation",
-        "Workshops and demos with bank directors",
-      ],
-    },
-    result: { value: { fr: "85 %", en: "85%" }, label: { fr: "de précision et environ 90 % de rappel, sur 10 procédures de référence", en: "precision and about 90% recall, on 10 reference procedures" } },
+    facts: [
+      { value: { fr: "85 %", en: "85%" }, label: { fr: "de précision", en: "precision" } },
+      { value: { fr: "≈ 90 %", en: "≈ 90%" }, label: { fr: "de rappel", en: "recall" } },
+      { value: { fr: "10", en: "10" }, label: { fr: "procédures de référence", en: "reference procedures" } },
+    ],
     tools: { fr: "Python, FastAPI, Next.js, Gemini, Qwen, Mistral, Supabase, IBM DataStage, BPMN", en: "Python, FastAPI, Next.js, Gemini, Qwen, Mistral, Supabase, IBM DataStage, BPMN" },
     detail: [
       {
@@ -124,26 +112,20 @@ export const projects: Record<Slug, Project> = {
 
   bearings: {
     slug: "bearings",
-    short: { fr: "Roulements de trains", en: "Train bearings" },
+    tab: { fr: "Roulement", en: "Bearing" },
     client: "SIANA",
-    proof: { fr: "Données réelles, modèles SVM et CNN", en: "Real data, SVM and CNN models" },
-    title: { fr: "Diagnostic des défauts de roulements de trains", en: "Fault diagnosis on train bearings" },
+    title: { fr: "Reconnaître le défaut d’un roulement de train à son signal", en: "Recognising a train bearing fault from its signal" },
+    text: {
+      fr: "Des données réelles sur cinq états, du roulement sain au défaut combiné. Traitement du signal, puis modèles SVM et CNN entraînés et comparés, dans une équipe de cinq.",
+      en: "Real data on five states, from a healthy bearing to a combined fault. Signal processing, then SVM and CNN models trained and compared, in a team of five.",
+    },
+    tags: { fr: ["Recherche", "Traitement du signal", "Deep learning"], en: ["Research", "Signal processing", "Deep learning"] },
     context: { fr: "Projet de recherche avec SIANA, équipe de cinq. Septembre 2024 à janvier 2025", en: "Research project with SIANA, team of five. September 2024 to January 2025" },
     goal: { fr: "Détecter un défaut et identifier son type à partir des signaux de capteurs.", en: "Detect a fault and identify its type from sensor signals." },
-    points: {
-      fr: [
-        "Revue de la littérature : capteurs, traitement du signal, méthodes de diagnostic",
-        "Données réelles sur cinq états : sain, bille, bague intérieure, bague extérieure, combiné",
-        "Descripteurs : kurtosis, skewness, RMS, FFT, ondelettes",
-        "Entraînement et comparaison de modèles SVM et CNN",
-      ],
-      en: [
-        "Literature review: sensors, signal processing, diagnosis methods",
-        "Real data on five states: healthy, ball, inner race, outer race, combined",
-        "Features: kurtosis, skewness, RMS, FFT, wavelets",
-        "SVM and CNN models trained and compared",
-      ],
-    },
+    facts: [
+      { value: { fr: "5", en: "5" }, label: { fr: "états de roulement", en: "bearing states" } },
+      { value: { fr: "2", en: "2" }, label: { fr: "modèles comparés, SVM et CNN", en: "models compared, SVM and CNN" } },
+    ],
     tools: { fr: "Python, scikit-learn, Keras, PyTorch, traitement du signal", en: "Python, scikit-learn, Keras, PyTorch, signal processing" },
     detail: [
       {
@@ -172,41 +154,51 @@ export const projects: Record<Slug, Project> = {
 
   "open-banking": {
     slug: "open-banking",
-    short: { fr: "Open Banking", en: "Open Banking" },
+    tab: { fr: "Open Banking", en: "Open Banking" },
     client: "Attijariwafa Bank",
-    proof: { fr: "Benchmark, sondage, stratégie", en: "Benchmark, survey, strategy" },
-    title: { fr: "Stratégie d’intégration de l’Open Banking au Maroc", en: "Open Banking integration strategy in Morocco" },
+    title: { fr: "Quelle place pour Attijariwafa Bank dans l’Open Banking ?", en: "What place for Attijariwafa Bank in Open Banking?" },
+    text: {
+      fr: "Benchmark des États-Unis et de l’Union européenne, marché et réglementation au Maroc, sondage auprès d’étudiants. La stratégie a été soutenue devant des professionnels de la banque.",
+      en: "Benchmark of the United States and the European Union, market and regulation in Morocco, survey of students. The strategy was defended before banking professionals.",
+    },
+    tags: { fr: ["Stratégie", "Benchmark", "Banque"], en: ["Strategy", "Benchmark", "Banking"] },
     context: { fr: "Projet innovation, Attijariwafa Bank. Novembre 2024 à janvier 2025", en: "Innovation project, Attijariwafa Bank. November 2024 to January 2025" },
     goal: { fr: "Définir comment Attijariwafa Bank peut mieux se positionner, et quels services proposer.", en: "Define how Attijariwafa Bank can position itself better, and which services to offer." },
-    points: {
-      fr: [
-        "Benchmark international : États-Unis et Union européenne",
-        "Marché marocain : population, bancarisation, réglementation fintech et Bank Al-Maghrib",
-        "Sondage auprès de jeunes étudiants marocains et étrangers",
-        "Stratégie de bout en bout, soutenue devant des professionnels de la banque",
-      ],
-      en: [
-        "International benchmark: United States and European Union",
-        "Moroccan market: population, access to banking, fintech and Bank Al-Maghrib regulation",
-        "Survey of young Moroccan and international students",
-        "End-to-end strategy, defended before banking professionals",
-      ],
-    },
     tools: { fr: "Benchmark, analyse de marché, réglementation, sondage, pitch", en: "Benchmark, market analysis, regulation, survey, pitch" },
+    detail: [
+      {
+        title: { fr: "Analyse", en: "Analysis" },
+        items: {
+          fr: ["Benchmark international : États-Unis et Union européenne", "Marché marocain : population et bancarisation", "Réglementation fintech et textes de Bank Al-Maghrib"],
+          en: ["International benchmark: United States and European Union", "Moroccan market: population and access to banking", "Fintech regulation and Bank Al-Maghrib texts"],
+        },
+      },
+      {
+        title: { fr: "Écoute", en: "Survey" },
+        items: { fr: ["Sondage auprès de jeunes étudiants marocains et étrangers"], en: ["Survey of young Moroccan and international students"] },
+      },
+      {
+        title: { fr: "Proposition", en: "Proposal" },
+        items: {
+          fr: ["Positionnement de la banque et services à proposer", "Stratégie d’intégration de bout en bout", "Soutenance devant des professionnels de la banque et des enseignants-chercheurs"],
+          en: ["Positioning of the bank and services to offer", "End-to-end integration strategy", "Defence before banking professionals and researchers"],
+        },
+      },
+    ],
   },
 
   goldratt: {
     slug: "goldratt",
-    short: { fr: "Flux et goulots", en: "Flow and bottlenecks" },
+    tab: { fr: "Jeu de dés", en: "Dice game" },
     client: "Centrale Lyon",
-    proof: { fr: "Simulation jouable en ligne", en: "Playable online simulation" },
-    title: { fr: "Simulation du jeu de dés de Goldratt", en: "Goldratt dice game simulation" },
+    title: { fr: "Pourquoi une ligne équilibrée prend quand même du retard", en: "Why a balanced line still falls behind" },
+    text: {
+      fr: "Six postes de même capacité moyenne, et la production attendue n’est pas atteinte. Simulation développée en groupe, présentée à des partenaires lors d’une journée supply chain.",
+      en: "Six stations with the same average capacity, and output still falls short. Simulation developed as a group and presented to partners at a supply chain day.",
+    },
+    tags: { fr: ["Simulation", "Supply chain", "Théorie des contraintes"], en: ["Simulation", "Supply chain", "Theory of Constraints"] },
     context: { fr: "Théorie des contraintes, Centrale Lyon. Novembre 2026", en: "Theory of Constraints, Centrale Lyon. November 2026" },
     goal: { fr: "Montrer l’effet de la variabilité sur les stocks et le débit d’une ligne.", en: "Show how variability affects stock and throughput on a line." },
-    points: {
-      fr: ["Simulation 2D en Python, développée en groupe", "Présentée à des partenaires lors d’une journée supply chain", "Version jouable en ligne, réécrite en TypeScript"],
-      en: ["2D simulation in Python, developed as a group", "Presented to partners at a supply chain day", "Playable online version, rewritten in TypeScript"],
-    },
     tools: { fr: "Python, TypeScript, simulation de flux", en: "Python, TypeScript, flow simulation" },
     detail: [
       {
@@ -291,11 +283,43 @@ export const education: { place: string; dates: string; text: T }[] = [
   { place: "CPGE Menapln, Ouagadougou", dates: "2021-2023", text: { fr: "Classes préparatoires MPSI/MP.", en: "Preparatory classes in mathematics and physics (MPSI/MP)." } },
 ];
 
-export const skills: { title: T; text: T }[] = [
-  { title: { fr: "Data science", en: "Data science" }, text: { fr: "Python, R, SQL, scikit-learn, XGBoost, PyTorch, Keras, séries temporelles, statistiques", en: "Python, R, SQL, scikit-learn, XGBoost, PyTorch, Keras, time series, statistics" } },
-  { title: { fr: "IA générative", en: "Generative AI" }, text: { fr: "Gemini, Claude, OpenAI, Qwen, Mistral, Hugging Face, RAG, LangChain, agents, tool calling, fine-tuning, évaluation", en: "Gemini, Claude, OpenAI, Qwen, Mistral, Hugging Face, RAG, LangChain, agents, tool calling, fine-tuning, evaluation" } },
-  { title: { fr: "Développement et déploiement", en: "Development and deployment" }, text: { fr: "FastAPI, Flask, Django, Next.js, Docker, Git, Linux, GCP, AWS", en: "FastAPI, Flask, Django, Next.js, Docker, Git, Linux, GCP, AWS" } },
-  { title: { fr: "Data et BI", en: "Data and BI" }, text: { fr: "PostgreSQL, Supabase, Neo4j, IBM DataStage, Power BI, Excel (VBA)", en: "PostgreSQL, Supabase, Neo4j, IBM DataStage, Power BI, Excel (VBA)" } },
+/** What data internships ask for, and where to see it here. */
+export const skills: { title: T; tools: T; proof: T; slug?: Slug }[] = [
+  {
+    title: { fr: "Python, SQL, statistiques", en: "Python, SQL, statistics" },
+    tools: { fr: "Pandas, NumPy, scikit-learn, R, PostgreSQL", en: "Pandas, NumPy, scikit-learn, R, PostgreSQL" },
+    proof: { fr: "Livraisons Aiguebelle, 2021 à 2025", en: "Aiguebelle deliveries, 2021 to 2025" },
+    slug: "aiguebelle",
+  },
+  {
+    title: { fr: "Machine learning et deep learning", en: "Machine learning and deep learning" },
+    tools: { fr: "XGBoost, Random Forest, SVM, CNN, PyTorch, Keras", en: "XGBoost, Random Forest, SVM, CNN, PyTorch, Keras" },
+    proof: { fr: "Roulements de trains, données réelles", en: "Train bearings, real data" },
+    slug: "bearings",
+  },
+  {
+    title: { fr: "LLM et agents, avec évaluation", en: "LLMs and agents, with evaluation" },
+    tools: { fr: "Gemini, Claude, OpenAI, Qwen, Mistral, RAG, LangChain, fine-tuning, Hugging Face", en: "Gemini, Claude, OpenAI, Qwen, Mistral, RAG, LangChain, fine-tuning, Hugging Face" },
+    proof: { fr: "ProcessMate, 10 procédures de référence", en: "ProcessMate, 10 reference procedures" },
+    slug: "processmate",
+  },
+  {
+    title: { fr: "Mise en production", en: "Production" },
+    tools: { fr: "FastAPI, Flask, Docker, Next.js, Git, Linux, GCP, AWS", en: "FastAPI, Flask, Docker, Next.js, Git, Linux, GCP, AWS" },
+    proof: { fr: "Outil Aiguebelle : API, interface, base", en: "Aiguebelle tool: API, interface, database" },
+    slug: "aiguebelle",
+  },
+  {
+    title: { fr: "Restitution au métier", en: "Working with business teams" },
+    tools: { fr: "Power BI, Excel (VBA), ateliers, présentations", en: "Power BI, Excel (VBA), workshops, presentations" },
+    proof: { fr: "Ateliers TNP avec des directeurs de banque", en: "TNP workshops with bank directors" },
+    slug: "processmate",
+  },
+  {
+    title: { fr: "Data engineering", en: "Data engineering" },
+    tools: { fr: "IBM DataStage, Supabase, PostgreSQL, Neo4j", en: "IBM DataStage, Supabase, PostgreSQL, Neo4j" },
+    proof: { fr: "Pipelines ETL chez TNP", en: "ETL pipelines at TNP" },
+  },
 ];
 
 export const competitions: { title: T; text: T }[] = [
@@ -310,16 +334,17 @@ export const certificates: TL = {
   en: ["IBM Data Science", "IBM Data Analyst", "Google Project Management", "French (DALF C1), English (C1)"],
 };
 
-export type Lens = { title: T; intro: T; work: Slug[]; cv: T };
+export type Lens = { title: T; headline: T; intro: T; work: Slug[]; cv: T };
 
 const cv = (fr: string, en: string): T => ({ fr: `/cv/${fr}.pdf`, en: `/cv/${en}.pdf` });
 
 export const general: Lens = {
   title: { fr: "Data Scientist · Intelligence artificielle", en: "Data Scientist · Artificial Intelligence" },
-  intro: {
-    fr: "Un an de conseil Data & IA dans la banque, des modèles mis en production dans l’industrie. En dernière année à Centrale Lyon.",
-    en: "One year of Data & AI consulting in banking, models in production in manufacturing. Final year at Centrale Lyon.",
-  },
+  headline: { fr: "Des modèles mis en production, et expliqués à ceux qui décident.", en: "Models put into production, and explained to the people who decide." },
+    intro: {
+      fr: "Dernière année à Centrale Lyon. Un an de conseil Data & IA chez TNP pour le secteur bancaire, après un outil de modélisation livré chez Aiguebelle.",
+      en: "Final year at Centrale Lyon. One year of Data & AI consulting at TNP for the banking sector, after a modelling tool delivered at Aiguebelle.",
+    },
   work: ["aiguebelle", "processmate", "bearings", "open-banking", "goldratt"],
   cv: cv("CV-Aymar-Ouedraogo", "Resume-Aymar-Ouedraogo"),
 };
@@ -328,36 +353,40 @@ export const general: Lens = {
 export const lenses: Record<string, Lens> = {
   ai: {
     title: { fr: "Data Scientist · IA agentique", en: "Data Scientist · Agentic AI" },
+    headline: { fr: "Des agents IA dont chaque résultat est contrôlé et mesuré.", en: "AI agents whose every result is checked and measured." },
     intro: {
-      fr: "Systèmes multi-agents, LLM et évaluation : un an de projets IA dans la banque chez TNP. En dernière année à Centrale Lyon.",
-      en: "Multi-agent systems, LLMs and evaluation: one year of AI projects in banking at TNP. Final year at Centrale Lyon.",
+      fr: "Dernière année à Centrale Lyon. Un an chez TNP à concevoir un système multi-agents pour les procédures bancaires, de l’extraction à l’évaluation.",
+      en: "Final year at Centrale Lyon. One year at TNP designing a multi-agent system for banking procedures, from extraction to evaluation.",
     },
     work: ["processmate", "bearings", "aiguebelle", "open-banking", "goldratt"],
     cv: general.cv,
   },
   finance: {
     title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
+    headline: { fr: "Des statistiques aux modèles, avec un an dans l’univers bancaire.", en: "From statistics to models, with a year in the banking world." },
     intro: {
-      fr: "Statistiques, processus stochastiques et séries temporelles, avec un an de conseil dans la banque. En dernière année à Centrale Lyon.",
-      en: "Statistics, stochastic processes and time series, with one year of consulting in banking. Final year at Centrale Lyon.",
+      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
+      en: "Final year at Centrale Lyon. Stochastic processes, time series and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
     },
     work: ["aiguebelle", "open-banking", "processmate", "goldratt", "bearings"],
     cv: cv("CV-Aymar-Ouedraogo-Finance", "Resume-Aymar-Ouedraogo-Quantitative"),
   },
   "supply-chain": {
     title: { fr: "Data & IA · Supply chain", en: "Data & AI · Supply Chain" },
+    headline: { fr: "Des données de livraison aux décisions de flux.", en: "From delivery data to flow decisions." },
     intro: {
-      fr: "Modélisation des livraisons, simulation de flux et maintenance prédictive. En dernière année à Centrale Lyon, métier supply chain.",
-      en: "Delivery modelling, flow simulation and predictive maintenance. Final year at Centrale Lyon, supply chain track.",
+      fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
+      en: "Final year at Centrale Lyon, supply chain track. Delivery modelling at Aiguebelle, flow simulation and predictive maintenance.",
     },
     work: ["aiguebelle", "goldratt", "bearings", "processmate", "open-banking"],
     cv: cv("CV-Aymar-Ouedraogo-Supply-Chain", "Resume-Aymar-Ouedraogo-Supply-Chain"),
   },
   conseil: {
     title: { fr: "Consultant · Data & IA", en: "Consultant · Data & AI" },
+    headline: { fr: "Du besoin métier à la solution livrée, devant des directeurs de banque.", en: "From the business need to the delivered solution, in front of bank directors." },
     intro: {
-      fr: "Un an chez TNP : benchmarks, ateliers avec des directeurs de banque, solutions IA livrées. En dernière année à Centrale Lyon.",
-      en: "One year at TNP: benchmarks, workshops with bank directors, AI solutions delivered. Final year at Centrale Lyon.",
+      fr: "Dernière année à Centrale Lyon. Un an chez TNP : benchmarks, ateliers clients, propositions commerciales et un système IA déployé en interne.",
+      en: "Final year at Centrale Lyon. One year at TNP: benchmarks, client workshops, commercial proposals and an AI system deployed internally.",
     },
     work: ["processmate", "open-banking", "aiguebelle", "goldratt", "bearings"],
     cv: cv("CV-Aymar-Ouedraogo-Conseil", "Resume-Aymar-Ouedraogo-Consulting"),
@@ -368,13 +397,17 @@ export const ui = {
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },
+  try: { fr: "À essayer", en: "Try it" },
+  see: { fr: "Voir le projet", en: "See the project" },
+  tools: { fr: "Outils", en: "Tools" },
   others: { fr: "Autres projets", en: "Other projects" },
   education: { fr: "Formation", en: "Education" },
-  skills: { fr: "Compétences", en: "Skills" },
+  skills: { fr: "Compétences, preuves à l’appui", en: "Skills, with evidence" },
   competitions: { fr: "Compétitions", en: "Competitions" },
   certificates: { fr: "Certificats et langues", en: "Certificates and languages" },
-  cv: { fr: "CV (PDF)", en: "CV (PDF)" },
-  detail: { fr: "Voir le détail", en: "See the details" },
+  seeProjects: { fr: "Voir les projets", en: "See the projects" },
+  cv: { fr: "Télécharger le CV", en: "Download CV" },
   next: { fr: "Projet suivant", en: "Next project" },
+  talk: { fr: "Un stage, un projet, une question ?", en: "An internship, a project, a question?" },
   availability: { fr: "Stage de fin d’études de 6 mois, à partir d’avril 2027.", en: "Six-month final-year internship, from April 2027." },
 } satisfies Record<string, T>;
