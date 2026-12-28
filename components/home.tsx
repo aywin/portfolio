@@ -15,12 +15,13 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
       <main>
         <section className="wrap grid gap-x-14 gap-y-5 pt-9 pb-8 md:grid-cols-[7fr_5fr] md:items-end md:pt-12 md:pb-9">
           <div>
-            <p className="font-semibold text-accent">{site.name}, {lens.title[lang]}</p>
-            <h1 className="mt-3 text-[2rem] md:text-[2.6rem]">{lens.headline[lang]}</h1>
+            <p className="font-semibold text-accent">{site.name}</p>
+            <h1 className="mt-3 text-[2rem] md:text-[2.6rem]">{lens.title[lang]}</h1>
+            <p className="mt-4 text-lg md:text-xl">{lens.intro[lang]}</p>
           </div>
           <div>
             <dl className="num grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 md:text-lg">
-              {[...glance, { name: ui.fields, value: lens.fields }].map((g) => (
+              {glance.map((g) => (
                 <div key={g.name.en} className="contents"><dt className="text-slate">{g.name[lang]}</dt><dd className="font-semibold">{g.value[lang]}</dd></div>
               ))}
             </dl>

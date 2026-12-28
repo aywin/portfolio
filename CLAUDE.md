@@ -6,6 +6,7 @@ Site public destiné aux recruteurs (data science, IA, finance quantitative, sup
 - Tous les textes sont dans `lib/content.ts`, dans les deux langues. Toute modification se fait en français et en anglais.
 - Ne rien inventer. Un chiffre ou un rôle n'entre sur le site que s'il est confirmé par Aymar ou par un document.
 - Style : court et concret, sans « je », sans slogan vague. Une carte de projet tient en un titre qui dit le sujet, deux phrases, des faits mesurés et des étiquettes.
+- Le brief sous le nom résume les expériences avec les mots d'Aymar (« un an d'expérience en conseil data et IA chez TNP… »). Ne pas le remplacer par un slogan ni par une liste.
 - Expériences en style CV : une ligne par réalisation, avec son but ou sa mesure. Pas d'étiquettes de formulaire (« Besoin », « Résultat »).
 - Chaque phrase dit à quoi sert le travail. Pas de formule qui reste vague hors contexte (« outil de modélisation », « solution data »).
 - Dire « modélisation » des livraisons pour Aiguebelle, pas « prévision ».

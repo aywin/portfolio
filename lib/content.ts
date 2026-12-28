@@ -29,7 +29,7 @@ export const projects: Record<Slug, Project> = {
     slug: "aiguebelle",
     tab: { fr: "Livraisons", en: "Deliveries" },
     client: "Aiguebelle",
-    title: { fr: "Des modèles pour chiffrer les livraisons de chocolat", en: "Models to put figures on chocolate deliveries" },
+    title: { fr: "Modélisation des livraisons de chocolat", en: "Modelling chocolate deliveries" },
     text: {
       fr: "Lissage exponentiel, régression, Random Forest et XGBoost comparés sur les livraisons de 2021 à 2025. La direction dispose d’une application web, d’un lien avec Excel et d’indicateurs de volumes et de coûts.",
       en: "Exponential smoothing, regression, Random Forest and XGBoost compared on deliveries from 2021 to 2025. Management gets a web application, a link with Excel, and indicators on volumes and costs.",
@@ -69,12 +69,12 @@ export const projects: Record<Slug, Project> = {
 
   processmate: {
     slug: "processmate",
-    tab: { fr: "COBOL vers carte", en: "COBOL to map" },
+    tab: { fr: "Processus bancaires", en: "Banking processes" },
     client: "TNP Consultants",
-    title: { fr: "Du code COBOL et des PDF transformés en cartes de procédures", en: "COBOL code and PDFs turned into process maps" },
+    title: { fr: "Automatiser la formalisation des processus bancaires", en: "Automating the documentation of banking processes" },
     text: {
-      fr: "Un orchestrateur et trois agents lisent des documents, des images et du code ancien, puis dessinent le processus en BPMN. Chaque résultat passe par des contrôles automatiques et une validation humaine.",
-      en: "An orchestrator and three agents read documents, images and legacy code, then draw the process in BPMN. Every result goes through automatic checks and human validation.",
+      fr: "Système multi-agents conçu et déployé en interne chez TNP : extraction de l’information, analyse réglementaire et modélisation en BPMN, avec contrôles automatiques et validation humaine.",
+      en: "Multi-agent system designed and deployed internally at TNP: information extraction, regulatory analysis and BPMN modelling, with automatic checks and human validation.",
     },
     tags: { fr: ["IA agentique", "LLM", "Évaluation"], en: ["Agentic AI", "LLM", "Evaluation"] },
     context: { fr: "ProcessMate, TNP Consultants. Année de césure, août 2025 à août 2026", en: "ProcessMate, TNP Consultants. Gap year, August 2025 to August 2026" },
@@ -296,8 +296,8 @@ export const experience: { place: string; role: T; dates: T; points: TL }[] = [
     role: { fr: "Consultant junior, Data & IA (césure)", en: "Junior Consultant, Data & AI (gap year)" },
     dates: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" },
     points: {
-      fr: ["Conception d’un système multi-agents qui transforme des PDF, des images et du code COBOL en schémas de procédures bancaires (BPMN)", "Évaluation sur 10 procédures rédigées à la main : environ 90 % de rappel, 85 % de précision", "Ateliers et démonstrations devant des directeurs de banque, puis déploiement en interne"],
-      en: ["Designed a multi-agent system that turns PDFs, images and COBOL code into banking process maps (BPMN)", "Evaluated it on 10 hand-written procedures: about 90% recall, 85% precision", "Ran workshops and demos for bank directors, then deployed the tool internally"],
+      fr: ["Automatisation de la formalisation des processus bancaires avec un système multi-agents (FastAPI, Next.js, BPMN)", "Extraction de données depuis des sources hétérogènes : documents, PDF, images, code COBOL et WinDev", "Évaluation sur 10 procédures de référence : environ 90 % de rappel, 85 % de précision", "Ateliers et démonstrations devant des directeurs de banque, puis déploiement en interne"],
+      en: ["Automated the documentation of banking processes with a multi-agent system (FastAPI, Next.js, BPMN)", "Extracted data from heterogeneous sources: documents, PDFs, images, COBOL and WinDev code", "Evaluated it on 10 reference procedures: about 90% recall, 85% precision", "Ran workshops and demos for bank directors, then deployed the tool internally"],
     },
   },
   {
@@ -305,8 +305,8 @@ export const experience: { place: string; role: T; dates: T; points: TL }[] = [
     role: { fr: "Assistant ingénieur, Data Science", en: "Data Science Engineering Intern" },
     dates: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" },
     points: {
-      fr: ["Modélisation des livraisons de chocolat sur les données 2021-2025, du lissage exponentiel à XGBoost : MAPE de 16 % sur le jeu de test", "Mise en production : API FastAPI, interface Next.js, base PostgreSQL et lien avec Excel", "Indicateurs de volumes et de coûts pour la direction, sous Power BI et Excel"],
-      en: ["Modelled chocolate deliveries on 2021-2025 data, from exponential smoothing to XGBoost: 16% MAPE on the test set", "Put it into production: FastAPI, Next.js interface, PostgreSQL database and a link with Excel", "Built volume and cost indicators for management in Power BI and Excel"],
+      fr: ["Développement et comparaison de modèles de séries temporelles et de machine learning pour les livraisons de chocolat : MAPE de 16 % sur le jeu de test", "Mise en production : API FastAPI, interface Next.js, base PostgreSQL et lien avec Excel", "Indicateurs de volumes et de coûts pour la direction, sous Power BI et Excel"],
+      en: ["Developed and compared time series and machine learning models for chocolate deliveries: 16% MAPE on the test set", "Put it into production: FastAPI, Next.js interface, PostgreSQL database and a link with Excel", "Built volume and cost indicators for management in Power BI and Excel"],
     },
   },
   {
@@ -377,18 +377,15 @@ export const certificates: TL = {
   en: ["IBM Data Science", "IBM Data Analyst", "Google Project Management", "French (DALF C1), English (C1)"],
 };
 
-export type Lens = { title: T; headline: T; intro: T;
-  fields: T; work: Slug[]; cv: T };
+export type Lens = { title: T; intro: T; work: Slug[]; cv: T };
 
 const cv = (fr: string, en: string): T => ({ fr: `/cv/${fr}.pdf`, en: `/cv/${en}.pdf` });
 
 export const general: Lens = {
-  title: { fr: "Data Scientist · Intelligence artificielle", en: "Data Scientist · Artificial Intelligence" },
-  headline: { fr: "Des agents IA pour la banque, des modèles pour les livraisons de chocolat.", en: "AI agents for banking, models for chocolate deliveries." },
-    fields: { fr: "Data science, séries temporelles, IA agentique", en: "Data science, time series, agentic AI" },
+  title: { fr: "Data Scientist, intelligence artificielle", en: "Data Scientist, artificial intelligence" },
     intro: {
-      fr: "Data science et IA, Centrale Lyon. Stage de fin d’études de 6 mois, avril 2027. Expériences : TNP Consultants, Aiguebelle, Kertys.",
-      en: "Data science and AI, Centrale Lyon. Six-month final-year internship, April 2027. Experience: TNP Consultants, Aiguebelle, Kertys.",
+      fr: "Un an d’expérience en conseil data et IA chez TNP : missions pour des banques, systèmes multi-agents pour automatiser la formalisation des processus bancaires. Chez Aiguebelle, modèles de machine learning et de séries temporelles développés et comparés pour les livraisons de chocolat.",
+      en: "One year of data and AI consulting at TNP: projects for banks, multi-agent systems to automate the documentation of banking processes. At Aiguebelle, machine learning and time series models developed and compared for chocolate deliveries.",
     },
   work: ["aiguebelle", "processmate", "bearings", "open-banking"],
   cv: cv("CV-Aymar-Ouedraogo", "Resume-Aymar-Ouedraogo"),
@@ -397,52 +394,44 @@ export const general: Lens = {
 /** Same facts, another order and another CV. One address per type of application. */
 export const lenses: Record<string, Lens> = {
   ai: {
-    title: { fr: "Data Scientist · IA agentique", en: "Data Scientist · Agentic AI" },
-    headline: { fr: "Des agents IA dont chaque résultat est contrôlé et mesuré.", en: "AI agents whose every result is checked and measured." },
-    fields: { fr: "IA agentique, LLM, deep learning", en: "Agentic AI, LLMs, deep learning" },
+    title: { fr: "Data Scientist, IA agentique", en: "Data Scientist, Agentic AI" },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Un an chez TNP à concevoir un système multi-agents pour les procédures bancaires, de l’extraction à l’évaluation.",
-      en: "Final year at Centrale Lyon. One year at TNP designing a multi-agent system for banking procedures, from extraction to evaluation.",
+      fr: "Un an d’expérience en conseil data et IA chez TNP : missions pour des banques, systèmes multi-agents pour automatiser la formalisation des processus bancaires. Chez Aiguebelle, modèles de machine learning et de séries temporelles développés et comparés pour les livraisons de chocolat.",
+      en: "One year of data and AI consulting at TNP: projects for banks, multi-agent systems to automate the documentation of banking processes. At Aiguebelle, machine learning and time series models developed and compared for chocolate deliveries.",
     },
     work: ["processmate", "aiguebelle", "bearings", "open-banking"],
     cv: general.cv,
   },
   finance: {
-    title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
-    headline: { fr: "Statistiques, séries temporelles, et un an de projets pour la banque.", en: "Statistics, time series, and a year of projects for banking." },
-    fields: { fr: "Statistiques, séries temporelles, banque", en: "Statistics, time series, banking" },
+    title: { fr: "Data Scientist, banque et finance", en: "Data Scientist, quantitative methods" },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
-      en: "Final year at Centrale Lyon. Stochastic processes, time series and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
+      fr: "Un an d’expérience en conseil data et IA chez TNP : missions pour des banques, systèmes multi-agents pour automatiser la formalisation des processus bancaires. Chez Aiguebelle, modèles de machine learning et de séries temporelles développés et comparés pour les livraisons de chocolat. Formation en processus stochastiques, statistiques et EDP.",
+      en: "One year of data and AI consulting at TNP: projects for banks, multi-agent systems to automate the documentation of banking processes. At Aiguebelle, machine learning and time series models developed and compared for chocolate deliveries. Training in stochastic processes, statistics and PDEs.",
     },
     work: ["aiguebelle", "processmate", "open-banking", "bearings"],
     cv: cv("CV-Aymar-Ouedraogo-Finance", "Resume-Aymar-Ouedraogo-Quantitative"),
   },
   "supply-chain": {
-    title: { fr: "Data & IA · Supply chain", en: "Data & AI · Supply Chain" },
-    headline: { fr: "Des modèles pour les livraisons, des simulations pour les flux.", en: "Models for deliveries, simulations for flows." },
-    fields: { fr: "Data, simulation de flux, maintenance", en: "Data, flow simulation, maintenance" },
+    title: { fr: "Data & IA, supply chain", en: "Data & AI, supply chain" },
     intro: {
-      fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
-      en: "Final year at Centrale Lyon, supply chain track. Delivery modelling at Aiguebelle, flow simulation and predictive maintenance.",
+      fr: "Chez Aiguebelle, modèles de machine learning et de séries temporelles développés et comparés pour les livraisons de chocolat. Un an d’expérience en conseil data et IA chez TNP : missions pour des banques, systèmes multi-agents pour automatiser la formalisation des processus bancaires.",
+      en: "At Aiguebelle, machine learning and time series models developed and compared for chocolate deliveries. One year of data and AI consulting at TNP: projects for banks, multi-agent systems to automate the documentation of banking processes.",
     },
     work: ["aiguebelle", "goldratt", "bearings", "processmate"],
     cv: cv("CV-Aymar-Ouedraogo-Supply-Chain", "Resume-Aymar-Ouedraogo-Supply-Chain"),
   },
   conseil: {
-    title: { fr: "Consultant · Data & IA", en: "Consultant · Data & AI" },
-    headline: { fr: "Du besoin métier à la solution livrée, devant des directeurs de banque.", en: "From the business need to the delivered solution, in front of bank directors." },
-    fields: { fr: "Data, IA, stratégie bancaire", en: "Data, AI, banking strategy" },
+    title: { fr: "Consultant, Data & IA", en: "Consultant, Data & AI" },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Un an chez TNP : benchmarks, ateliers clients, propositions commerciales et un système IA déployé en interne.",
-      en: "Final year at Centrale Lyon. One year at TNP: benchmarks, client workshops, commercial proposals and an AI system deployed internally.",
+      fr: "Un an d’expérience en conseil data et IA chez TNP : missions pour des banques, ateliers avec des directeurs, propositions commerciales, et systèmes multi-agents pour automatiser la formalisation des processus bancaires. Chez Aiguebelle, modèles de machine learning et de séries temporelles développés et comparés pour les livraisons de chocolat.",
+      en: "One year of data and AI consulting at TNP: projects for banks, workshops with directors, commercial proposals, and multi-agent systems to automate the documentation of banking processes. At Aiguebelle, machine learning and time series models developed and compared for chocolate deliveries.",
     },
     work: ["processmate", "open-banking", "aiguebelle", "goldratt"],
     cv: cv("CV-Aymar-Ouedraogo-Conseil", "Resume-Aymar-Ouedraogo-Consulting"),
   },
 };
 
-/** The four facts beside the headline; the fourth, the fields, depends on the profile. */
+/** The facts beside the brief. */
 export const glance: { name: T; value: T }[] = [
   { name: { fr: "Recherche", en: "Looking for" }, value: { fr: "Stage de fin d’études, 6 mois", en: "Final-year internship, 6 months" } },
   { name: { fr: "Début", en: "Start" }, value: { fr: "Avril 2027", en: "April 2027" } },
@@ -450,7 +439,6 @@ export const glance: { name: T; value: T }[] = [
 ];
 
 export const ui = {
-  fields: { fr: "Domaines", en: "Fields" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },
