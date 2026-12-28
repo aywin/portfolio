@@ -33,17 +33,15 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
 
         <section id="experience" className="wrap pt-5 md:pt-6">
           <h2 className="text-2xl md:text-3xl">{ui.experience[lang]}</h2>
-          <div className="mt-6 grid gap-x-10 gap-y-9 md:grid-cols-3">
+          <div className="mt-4 border-b border-line">
             {experience.map((e) => (
-              <article key={e.place}>
-                <h3 className="text-xl" translate="no">{e.place}</h3>
-                <p className="mt-1 font-semibold">{e.role[lang]}</p>
-                <p className="num text-slate">{e.dates[lang]}</p>
-                <dl className="num mt-3 grid gap-2.5">
-                  {(["need", "built", "result"] as const).map((k) => e[k] && (
-                    <div key={k}><dt className="font-semibold text-accent">{ui[k][lang]}</dt><dd>{e[k][lang]}</dd></div>
-                  ))}
-                </dl>
+              <article key={e.place} className="num grid gap-x-10 gap-y-2.5 border-t border-line py-5 md:grid-cols-[4fr_9fr]">
+                <div>
+                  <h3 className="text-xl" translate="no">{e.place}</h3>
+                  <p className="mt-0.5 font-semibold">{e.role[lang]}</p>
+                  <p className="text-slate">{e.dates[lang]}</p>
+                </div>
+                <ul className="points">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
               </article>
             ))}
           </div>

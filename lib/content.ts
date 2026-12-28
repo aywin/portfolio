@@ -289,30 +289,34 @@ export const otherProjects: { title: T; text: T; tools: T }[] = [
   },
 ];
 
-/** Each experience answers three questions. No result line when none is documented. */
-export const experience: { place: string; role: T; dates: T; need: T; built: T; result?: T }[] = [
+/** CV style, most recent first: each line is something done, with its purpose or its measure. */
+export const experience: { place: string; role: T; dates: T; points: TL }[] = [
   {
     place: "TNP Consultants",
     role: { fr: "Consultant junior, Data & IA (césure)", en: "Junior Consultant, Data & AI (gap year)" },
     dates: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" },
-    need: { fr: "Des procédures bancaires éparpillées dans des PDF, des images et du code COBOL.", en: "Banking procedures scattered across PDFs, images and COBOL code." },
-    built: { fr: "Des agents IA qui lisent ces sources et dessinent la procédure, étape par étape.", en: "AI agents that read these sources and draw the procedure, step by step." },
-    result: { fr: "Environ 90 % du contenu retrouvé sur 10 procédures de référence. Outil déployé en interne et présenté à des directeurs de banque.", en: "About 90% of the content found on 10 reference procedures. Tool deployed internally and presented to bank directors." },
+    points: {
+      fr: ["Conception d’un système multi-agents qui transforme des PDF, des images et du code COBOL en schémas de procédures bancaires (BPMN)", "Évaluation sur 10 procédures rédigées à la main : environ 90 % de rappel, 85 % de précision", "Ateliers et démonstrations devant des directeurs de banque, puis déploiement en interne"],
+      en: ["Designed a multi-agent system that turns PDFs, images and COBOL code into banking process maps (BPMN)", "Evaluated it on 10 hand-written procedures: about 90% recall, 85% precision", "Ran workshops and demos for bank directors, then deployed the tool internally"],
+    },
   },
   {
     place: "Aiguebelle",
     role: { fr: "Assistant ingénieur, Data Science", en: "Data Science Engineering Intern" },
     dates: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" },
-    need: { fr: "Chiffrer les livraisons de chocolat pour aider la direction à décider.", en: "Put figures on chocolate deliveries to help management decide." },
-    built: { fr: "Des modèles entraînés sur les livraisons de 2021 à 2025, dans une application web reliée à Excel.", en: "Models trained on deliveries from 2021 to 2025, in a web application connected to Excel." },
-    result: { fr: "16 % d’écart moyen avec les livraisons réelles. Volumes et coûts suivis dans Power BI.", en: "16% average gap with actual deliveries. Volumes and costs tracked in Power BI." },
+    points: {
+      fr: ["Modélisation des livraisons de chocolat sur les données 2021-2025, du lissage exponentiel à XGBoost : MAPE de 16 % sur le jeu de test", "Mise en production : API FastAPI, interface Next.js, base PostgreSQL et lien avec Excel", "Indicateurs de volumes et de coûts pour la direction, sous Power BI et Excel"],
+      en: ["Modelled chocolate deliveries on 2021-2025 data, from exponential smoothing to XGBoost: 16% MAPE on the test set", "Put it into production: FastAPI, Next.js interface, PostgreSQL database and a link with Excel", "Built volume and cost indicators for management in Power BI and Excel"],
+    },
   },
   {
     place: "Kertys",
     role: { fr: "Stage d’été, Data Science", en: "Data Science Summer Intern" },
     dates: { fr: "Juillet à août 2024", en: "Jul to Aug 2024" },
-    need: { fr: "Proposer à chaque client d’une banque les produits qui lui correspondent.", en: "Offer each bank customer the products that suit them." },
-    built: { fr: "Une recommandation fondée sur les clients aux transactions proches (KNN), et une plateforme pour gérer les documents (Django, M-Files).", en: "Recommendations based on customers with similar transactions (KNN), and a platform to manage documents (Django, M-Files)." },
+    points: {
+      fr: ["Système de recommandation de produits bancaires à partir des transactions des clients (KNN)", "Plateforme de gestion documentaire reliée à M-Files (Django, API REST)"],
+      en: ["Built a banking product recommendation system from customer transactions (KNN)", "Built a document management platform connected to M-Files (Django, REST API)"],
+    },
   },
 ];
 
@@ -446,9 +450,6 @@ export const glance: { name: T; value: T }[] = [
 ];
 
 export const ui = {
-  need: { fr: "Besoin", en: "Need" },
-  built: { fr: "Réalisé", en: "Built" },
-  result: { fr: "Résultat", en: "Result" },
   fields: { fr: "Domaines", en: "Fields" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
