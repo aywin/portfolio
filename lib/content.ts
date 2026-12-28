@@ -283,16 +283,6 @@ export const otherProjects: { title: T; text: T; tools: T }[] = [
     tools: { fr: "Diagnostic, proposition commerciale, classeur d’analyse", en: "Diagnosis, commercial proposal, analysis workbook" },
   },
   {
-    title: { fr: "Chaîne logistique auto et moto sous Simio", en: "Car and motorbike supply chain in Simio" },
-    text: { fr: "Simulation à événements discrets, en équipe de quatre : production de pièces, transport, assemblage et livraison, sur deux scénarios de demande.", en: "Discrete-event simulation in a team of four: parts production, transport, assembly and delivery, under two demand scenarios." },
-    tools: { fr: "Simio, simulation de flux", en: "Simio, flow simulation" },
-  },
-  {
-    title: { fr: "Profils d’athlètes de décathlon", en: "Decathlon athlete profiles" },
-    text: { fr: "Analyse en composantes principales sur 41 performances et dix épreuves : cinq axes conservent 81,6 % de la variance.", en: "Principal component analysis on 41 performances and ten events: five axes keep 81.6% of the variance." },
-    tools: { fr: "Python, scikit-learn, Matplotlib, Seaborn", en: "Python, scikit-learn, Matplotlib, Seaborn" },
-  },
-  {
     title: { fr: "Données génomiques du cancer du côlon", en: "Colon cancer genomic data" },
     text: { fr: "Prétraitement, régression logistique et SVM. Évaluation par précision, rappel et matrice de confusion.", en: "Preprocessing, logistic regression and SVM. Evaluated with precision, recall and confusion matrix." },
     tools: { fr: "Python, scikit-learn, Power BI", en: "Python, scikit-learn, Power BI" },
@@ -305,8 +295,8 @@ export const experience: { place: string; role: T; dates: T; points: TL }[] = [
     role: { fr: "Consultant junior, Data & IA (césure)", en: "Junior Consultant, Data & AI (gap year)" },
     dates: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" },
     points: {
-      fr: ["Système multi-agents pour la cartographie des procédures bancaires", "Ateliers et démonstrations clients, propositions commerciales", "Pipelines ETL : IBM DataStage, Supabase"],
-      en: ["Multi-agent system for mapping banking procedures", "Client workshops and demos, commercial proposals", "ETL pipelines: IBM DataStage, Supabase"],
+      fr: ["Système multi-agents pour la cartographie des procédures bancaires : environ 90 % de rappel, 85 % de précision", "Ateliers et démonstrations clients, propositions commerciales", "Pipelines ETL : IBM DataStage, Supabase"],
+      en: ["Multi-agent system for mapping banking procedures: about 90% recall, 85% precision", "Client workshops and demos, commercial proposals", "ETL pipelines: IBM DataStage, Supabase"],
     },
   },
   {
@@ -348,12 +338,6 @@ export const skills: { title: T; tools: T; proof: T; slug?: Slug }[] = [
     tools: { fr: "XGBoost, Random Forest, SVM, CNN, PyTorch, Keras", en: "XGBoost, Random Forest, SVM, CNN, PyTorch, Keras" },
     proof: { fr: "Roulements de trains, données réelles", en: "Train bearings, real data" },
     slug: "bearings",
-  },
-  {
-    title: { fr: "Modélisation mathématique et simulation", en: "Mathematical modelling and simulation" },
-    tools: { fr: "FreeFEM, LAMMPS, Simio, EDP, processus stochastiques", en: "FreeFEM, LAMMPS, Simio, PDEs, stochastic processes" },
-    proof: { fr: "Population et climat, six cas simulés", en: "Population and climate, six cases" },
-    slug: "climate",
   },
   {
     title: { fr: "LLM et agents, avec évaluation", en: "LLMs and agents, with evaluation" },
@@ -403,7 +387,7 @@ export const general: Lens = {
       fr: "Dernière année à Centrale Lyon. Un an de conseil Data & IA chez TNP pour le secteur bancaire, après un outil de modélisation livré chez Aiguebelle.",
       en: "Final year at Centrale Lyon. One year of Data & AI consulting at TNP for the banking sector, after a modelling tool delivered at Aiguebelle.",
     },
-  work: ["aiguebelle", "processmate", "bearings", "climate", "open-banking", "goldratt"],
+  work: ["aiguebelle", "processmate", "bearings", "open-banking"],
   cv: cv("CV-Aymar-Ouedraogo", "Resume-Aymar-Ouedraogo"),
 };
 
@@ -416,17 +400,17 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP à concevoir un système multi-agents pour les procédures bancaires, de l’extraction à l’évaluation.",
       en: "Final year at Centrale Lyon. One year at TNP designing a multi-agent system for banking procedures, from extraction to evaluation.",
     },
-    work: ["processmate", "bearings", "aiguebelle", "climate", "open-banking", "goldratt"],
+    work: ["processmate", "aiguebelle", "bearings", "open-banking"],
     cv: general.cv,
   },
   finance: {
     title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
     headline: { fr: "Des statistiques aux modèles, avec un an dans l’univers bancaire.", en: "From statistics to models, with a year in the banking world." },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles, EDP et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
-      en: "Final year at Centrale Lyon. Stochastic processes, time series, PDEs and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
+      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
+      en: "Final year at Centrale Lyon. Stochastic processes, time series and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
     },
-    work: ["aiguebelle", "climate", "open-banking", "goldratt", "processmate", "bearings"],
+    work: ["aiguebelle", "processmate", "open-banking", "bearings"],
     cv: cv("CV-Aymar-Ouedraogo-Finance", "Resume-Aymar-Ouedraogo-Quantitative"),
   },
   "supply-chain": {
@@ -436,7 +420,7 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
       en: "Final year at Centrale Lyon, supply chain track. Delivery modelling at Aiguebelle, flow simulation and predictive maintenance.",
     },
-    work: ["aiguebelle", "goldratt", "bearings", "processmate", "climate", "open-banking"],
+    work: ["aiguebelle", "goldratt", "bearings", "processmate"],
     cv: cv("CV-Aymar-Ouedraogo-Supply-Chain", "Resume-Aymar-Ouedraogo-Supply-Chain"),
   },
   conseil: {
@@ -446,12 +430,13 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP : benchmarks, ateliers clients, propositions commerciales et un système IA déployé en interne.",
       en: "Final year at Centrale Lyon. One year at TNP: benchmarks, client workshops, commercial proposals and an AI system deployed internally.",
     },
-    work: ["processmate", "open-banking", "aiguebelle", "goldratt", "bearings", "climate"],
+    work: ["processmate", "open-banking", "aiguebelle", "goldratt"],
     cv: cv("CV-Aymar-Ouedraogo-Conseil", "Resume-Aymar-Ouedraogo-Consulting"),
   },
 };
 
 export const ui = {
+  available: { fr: "Disponible pour un stage de fin d’études de 6 mois, à partir d’avril 2027", en: "Available for a 6-month final-year internship from April 2027" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },

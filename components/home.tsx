@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { certificates, competitions, education, experience, otherProjects, projects, skills, ui, type Lens } from "@/lib/content";
+import { certificates, competitions, education, experience, otherProjects, projects, skills, ui, type Lens, type Slug } from "@/lib/content";
 import { projectPath, site, type Lang } from "@/lib/site";
 import { Contact, Header } from "./chrome";
 import { DemoConsole } from "./demo-console";
@@ -8,6 +8,7 @@ import { Thumb } from "./thumbs";
 import { TrackedLink } from "./tracked-link";
 
 export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: string }) {
+  const rest = (Object.keys(projects) as Slug[]).filter((s) => !lens.work.includes(s));
   return (
     <>
       <Header lang={lang} other={other} />
@@ -19,14 +20,29 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
           </div>
           <div>
             <p className="text-slate md:text-lg">{lens.intro[lang]}</p>
+            <p className="num mt-3 font-semibold">{ui.available[lang]}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#projects" className="btn btn-solid">{ui.seeProjects[lang]}</a>
-              <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-line">{ui.cv[lang]}</TrackedLink>
+              <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-solid">{ui.cv[lang]}</TrackedLink>
+              <a href="#projects" className="btn btn-line">{ui.seeProjects[lang]}</a>
             </div>
           </div>
         </section>
 
-        <section className="wrap"><DemoConsole slugs={lens.work.filter((s) => s !== "open-banking")} lang={lang} /></section>
+        <section id="experience" className="wrap pt-5 md:pt-6">
+          <h2 className="text-2xl md:text-3xl">{ui.experience[lang]}</h2>
+          <div className="mt-6 grid gap-x-10 gap-y-9 md:grid-cols-3">
+            {experience.map((e) => (
+              <article key={e.place}>
+                <h3 className="text-xl" translate="no">{e.place}</h3>
+                <p className="mt-1 font-semibold">{e.role[lang]}</p>
+                <p className="num text-slate">{e.dates[lang]}</p>
+                <ul className="points num mt-3">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap pt-14 md:pt-20"><DemoConsole slugs={lens.work.filter((s) => s !== "open-banking")} lang={lang} /></section>
 
         <section id="projects" className="wrap pt-16 md:pt-24">
           <h2 className="text-3xl md:text-4xl">{ui.projects[lang]}</h2>
@@ -63,33 +79,6 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
           </ul>
         </section>
 
-        <section id="experience" className="wrap pt-16 md:pt-24">
-          <h2 className="text-3xl md:text-4xl">{ui.experience[lang]}</h2>
-          <div className="mt-6 grid gap-x-10 gap-y-9 md:grid-cols-3">
-            {experience.map((e) => (
-              <article key={e.place}>
-                <h3 className="text-xl" translate="no">{e.place}</h3>
-                <p className="mt-1 font-semibold">{e.role[lang]}</p>
-                <p className="num text-slate">{e.dates[lang]}</p>
-                <ul className="points num mt-3">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="wrap pt-16 md:pt-24">
-          <h2 className="text-3xl md:text-4xl">{ui.others[lang]}</h2>
-          <ul className="mt-6 grid gap-x-10 gap-y-7 md:grid-cols-3">
-            {otherProjects.map((o) => (
-              <li key={o.title.en}>
-                <h3 className="text-lg">{o.title[lang]}</h3>
-                <p className="num mt-1.5">{o.text[lang]}</p>
-                <p className="mt-1.5 text-slate">{o.tools[lang]}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section className="wrap grid gap-x-10 gap-y-10 pt-16 md:grid-cols-3 md:pt-24">
           <div>
             <h2 className="text-xl md:text-2xl">{ui.education[lang]}</h2>
@@ -109,6 +98,24 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
             <h2 className="text-xl md:text-2xl">{ui.certificates[lang]}</h2>
             <ul className="mt-4 grid gap-1.5">{certificates[lang].map((c) => <li key={c}>{c}</li>)}</ul>
           </div>
+        </section>
+
+        <section className="wrap pt-16 md:pt-24">
+          <h2 className="text-xl md:text-2xl">{ui.others[lang]}</h2>
+          <ul className="num mt-4 border-b border-line">
+            {rest.map((slug) => (
+              <li key={slug} className="grid gap-x-8 gap-y-1 border-t border-line py-3 md:grid-cols-[4fr_9fr]">
+                <p><Link href={projectPath(lang, slug)} className="link">{projects[slug].tab[lang]}</Link></p>
+                <p className="text-slate">{projects[slug].title[lang]}. {projects[slug].tags[lang].join(", ")}.</p>
+              </li>
+            ))}
+            {otherProjects.map((o) => (
+              <li key={o.title.en} className="grid gap-x-8 gap-y-1 border-t border-line py-3 md:grid-cols-[4fr_9fr]">
+                <p className="font-semibold">{o.title[lang]}</p>
+                <p className="text-slate">{o.text[lang]}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <Contact lang={lang} cv={lens.cv[lang]} />

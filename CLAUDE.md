@@ -15,9 +15,10 @@ Site public destiné aux recruteurs (data science, IA, finance quantitative, sup
 - Pas de téléphone ni de date de naissance, y compris dans les CV de `public/cv/`.
 
 ## Interface
-- Les démonstrations interactives passent en premier : elles ouvrent la page d'accueil et chaque page de projet.
+- Le site sert à mettre Aymar en avant auprès des recruteurs. Ordre de l'accueil : accroche, disponibilité et CV, puis les trois expériences, puis les démonstrations et quatre projets au plus par profil.
+- Un nouveau projet n'entre dans les quatre que s'il en remplace un plus faible pour le poste visé. Sinon, une ligne dans « Autres projets », ou rien. Pas de nouvelle démonstration sans demande.
 - Fond blanc, teintes très légères, un seul bleu pour les liens et les boutons. Pas de grands aplats de couleur saturée.
-- Vérifier à 390 px et à 1280 × 640 : l'accroche et le début de la première démonstration doivent être visibles sans défiler sur ordinateur.
+- Vérifier à 390 px et à 1280 × 640 : l'accroche, le CV et le début des expériences doivent être visibles sans défiler sur ordinateur.
 
 ## Avant de pousser
 `npm run typecheck && npm run build`

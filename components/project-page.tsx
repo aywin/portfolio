@@ -7,7 +7,7 @@ import { Facts } from "./facts";
 import { Visual } from "./visuals";
 
 /** Only projects with sections have a page. */
-export const pages = general.work.filter((s) => projects[s].detail);
+export const pages = [...new Set([...general.work, ...(Object.keys(projects) as Slug[])])].filter((s) => projects[s].detail);
 
 export function ProjectPage({ slug, lang }: { slug: Slug; lang: Lang }) {
   const p = projects[slug];
