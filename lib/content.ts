@@ -29,10 +29,10 @@ export const projects: Record<Slug, Project> = {
     slug: "aiguebelle",
     tab: { fr: "Livraisons", en: "Deliveries" },
     client: "Aiguebelle",
-    title: { fr: "Les livraisons de chocolat, modélisées puis mises en production", en: "Chocolate deliveries, modelled then put into production" },
+    title: { fr: "Des modèles pour chiffrer les livraisons de chocolat", en: "Models to put figures on chocolate deliveries" },
     text: {
-      fr: "Les livraisons de 2021 à 2025 analysées, plusieurs modèles comparés, du lissage exponentiel à XGBoost. Le résultat est un outil avec API, interface et base de données, complété par des KPI pour la direction.",
-      en: "Deliveries from 2021 to 2025 analysed, several models compared, from exponential smoothing to XGBoost. The result is a tool with an API, an interface and a database, plus KPIs for management.",
+      fr: "Lissage exponentiel, régression, Random Forest et XGBoost comparés sur les livraisons de 2021 à 2025. La direction dispose d’une application web, d’un lien avec Excel et d’indicateurs de volumes et de coûts.",
+      en: "Exponential smoothing, regression, Random Forest and XGBoost compared on deliveries from 2021 to 2025. Management gets a web application, a link with Excel, and indicators on volumes and costs.",
     },
     tags: { fr: ["En production", "Séries temporelles", "Machine learning"], en: ["In production", "Time series", "Machine learning"] },
     context: { fr: "Aiguebelle, industrie agroalimentaire. Stage, avril à juillet 2025", en: "Aiguebelle, food manufacturing. Internship, April to July 2025" },
@@ -289,33 +289,30 @@ export const otherProjects: { title: T; text: T; tools: T }[] = [
   },
 ];
 
-export const experience: { place: string; role: T; dates: T; points: TL }[] = [
+/** Each experience answers three questions. No result line when none is documented. */
+export const experience: { place: string; role: T; dates: T; need: T; built: T; result?: T }[] = [
   {
     place: "TNP Consultants",
     role: { fr: "Consultant junior, Data & IA (césure)", en: "Junior Consultant, Data & AI (gap year)" },
     dates: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" },
-    points: {
-      fr: ["Système multi-agents pour la cartographie des procédures bancaires : environ 90 % de rappel, 85 % de précision", "Ateliers et démonstrations clients, propositions commerciales", "Pipelines ETL : IBM DataStage, Supabase"],
-      en: ["Multi-agent system for mapping banking procedures: about 90% recall, 85% precision", "Client workshops and demos, commercial proposals", "ETL pipelines: IBM DataStage, Supabase"],
-    },
+    need: { fr: "Des procédures bancaires éparpillées dans des PDF, des images et du code COBOL.", en: "Banking procedures scattered across PDFs, images and COBOL code." },
+    built: { fr: "Des agents IA qui lisent ces sources et dessinent la procédure, étape par étape.", en: "AI agents that read these sources and draw the procedure, step by step." },
+    result: { fr: "Environ 90 % du contenu retrouvé sur 10 procédures de référence. Outil déployé en interne et présenté à des directeurs de banque.", en: "About 90% of the content found on 10 reference procedures. Tool deployed internally and presented to bank directors." },
   },
   {
     place: "Aiguebelle",
     role: { fr: "Assistant ingénieur, Data Science", en: "Data Science Engineering Intern" },
     dates: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" },
-    points: {
-      fr: ["Modélisation des livraisons, MAPE de 16 %", "Outil en production et KPI pour la direction"],
-      en: ["Delivery modelling, 16% MAPE", "Tool in production and KPIs for management"],
-    },
+    need: { fr: "Chiffrer les livraisons de chocolat pour aider la direction à décider.", en: "Put figures on chocolate deliveries to help management decide." },
+    built: { fr: "Des modèles entraînés sur les livraisons de 2021 à 2025, dans une application web reliée à Excel.", en: "Models trained on deliveries from 2021 to 2025, in a web application connected to Excel." },
+    result: { fr: "16 % d’écart moyen avec les livraisons réelles. Volumes et coûts suivis dans Power BI.", en: "16% average gap with actual deliveries. Volumes and costs tracked in Power BI." },
   },
   {
     place: "Kertys",
     role: { fr: "Stage d’été, Data Science", en: "Data Science Summer Intern" },
     dates: { fr: "Juillet à août 2024", en: "Jul to Aug 2024" },
-    points: {
-      fr: ["Recommandation de produits bancaires à partir des transactions (KNN)", "Plateforme de gestion documentaire : Django, API REST, M-Files"],
-      en: ["Banking product recommendation from transactions (KNN)", "Document management platform: Django, REST API, M-Files"],
-    },
+    need: { fr: "Proposer à chaque client d’une banque les produits qui lui correspondent.", en: "Offer each bank customer the products that suit them." },
+    built: { fr: "Une recommandation fondée sur les clients aux transactions proches (KNN), et une plateforme pour gérer les documents (Django, M-Files).", en: "Recommendations based on customers with similar transactions (KNN), and a platform to manage documents (Django, M-Files)." },
   },
 ];
 
@@ -383,7 +380,7 @@ const cv = (fr: string, en: string): T => ({ fr: `/cv/${fr}.pdf`, en: `/cv/${en}
 
 export const general: Lens = {
   title: { fr: "Data Scientist · Intelligence artificielle", en: "Data Scientist · Artificial Intelligence" },
-  headline: { fr: "Des modèles mis en production, et expliqués à ceux qui décident.", en: "Models put into production, and explained to the people who decide." },
+  headline: { fr: "Des agents IA pour la banque, des modèles pour les livraisons de chocolat.", en: "AI agents for banking, models for chocolate deliveries." },
     fields: { fr: "Data science, séries temporelles, IA agentique", en: "Data science, time series, agentic AI" },
     intro: {
       fr: "Data science et IA, Centrale Lyon. Stage de fin d’études de 6 mois, avril 2027. Expériences : TNP Consultants, Aiguebelle, Kertys.",
@@ -408,7 +405,7 @@ export const lenses: Record<string, Lens> = {
   },
   finance: {
     title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
-    headline: { fr: "Des statistiques aux modèles, avec un an dans l’univers bancaire.", en: "From statistics to models, with a year in the banking world." },
+    headline: { fr: "Statistiques, séries temporelles, et un an de projets pour la banque.", en: "Statistics, time series, and a year of projects for banking." },
     fields: { fr: "Statistiques, séries temporelles, banque", en: "Statistics, time series, banking" },
     intro: {
       fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
@@ -419,7 +416,7 @@ export const lenses: Record<string, Lens> = {
   },
   "supply-chain": {
     title: { fr: "Data & IA · Supply chain", en: "Data & AI · Supply Chain" },
-    headline: { fr: "Des données de livraison aux décisions de flux.", en: "From delivery data to flow decisions." },
+    headline: { fr: "Des modèles pour les livraisons, des simulations pour les flux.", en: "Models for deliveries, simulations for flows." },
     fields: { fr: "Data, simulation de flux, maintenance", en: "Data, flow simulation, maintenance" },
     intro: {
       fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
@@ -449,6 +446,9 @@ export const glance: { name: T; value: T }[] = [
 ];
 
 export const ui = {
+  need: { fr: "Besoin", en: "Need" },
+  built: { fr: "Réalisé", en: "Built" },
+  result: { fr: "Résultat", en: "Result" },
   fields: { fr: "Domaines", en: "Fields" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },

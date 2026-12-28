@@ -6,6 +6,7 @@ Site public destiné aux recruteurs (data science, IA, finance quantitative, sup
 - Tous les textes sont dans `lib/content.ts`, dans les deux langues. Toute modification se fait en français et en anglais.
 - Ne rien inventer. Un chiffre ou un rôle n'entre sur le site que s'il est confirmé par Aymar ou par un document.
 - Style : court et concret, sans « je », sans slogan vague. Une carte de projet tient en un titre qui dit le sujet, deux phrases, des faits mesurés et des étiquettes.
+- Chaque phrase dit à quoi sert le travail : le besoin, ce qui a été construit, le résultat. Pas de formule qui reste vague hors contexte (« outil de modélisation », « solution data »).
 - Dire « modélisation » des livraisons pour Aiguebelle, pas « prévision ».
 - Toujours citer les trois expériences : TNP, Aiguebelle, Kertys.
 

@@ -16,7 +16,7 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
         <section className="wrap grid gap-x-14 gap-y-5 pt-9 pb-8 md:grid-cols-[7fr_5fr] md:items-end md:pt-12 md:pb-9">
           <div>
             <p className="font-semibold text-accent">{site.name}, {lens.title[lang]}</p>
-            <h1 className="mt-3 text-[2.1rem] md:text-[3.1rem]">{lens.headline[lang]}</h1>
+            <h1 className="mt-3 text-[2rem] md:text-[2.6rem]">{lens.headline[lang]}</h1>
           </div>
           <div>
             <dl className="num grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 md:text-lg">
@@ -39,7 +39,11 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
                 <h3 className="text-xl" translate="no">{e.place}</h3>
                 <p className="mt-1 font-semibold">{e.role[lang]}</p>
                 <p className="num text-slate">{e.dates[lang]}</p>
-                <ul className="points num mt-3">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
+                <dl className="num mt-3 grid gap-2.5">
+                  {(["need", "built", "result"] as const).map((k) => e[k] && (
+                    <div key={k}><dt className="font-semibold text-accent">{ui[k][lang]}</dt><dd>{e[k][lang]}</dd></div>
+                  ))}
+                </dl>
               </article>
             ))}
           </div>
