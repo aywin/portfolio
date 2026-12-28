@@ -376,16 +376,18 @@ export const certificates: TL = {
   en: ["IBM Data Science", "IBM Data Analyst", "Google Project Management", "French (DALF C1), English (C1)"],
 };
 
-export type Lens = { title: T; headline: T; intro: T; work: Slug[]; cv: T };
+export type Lens = { title: T; headline: T; intro: T;
+  fields: T; work: Slug[]; cv: T };
 
 const cv = (fr: string, en: string): T => ({ fr: `/cv/${fr}.pdf`, en: `/cv/${en}.pdf` });
 
 export const general: Lens = {
   title: { fr: "Data Scientist · Intelligence artificielle", en: "Data Scientist · Artificial Intelligence" },
   headline: { fr: "Des modèles mis en production, et expliqués à ceux qui décident.", en: "Models put into production, and explained to the people who decide." },
+    fields: { fr: "Data science, séries temporelles, IA agentique", en: "Data science, time series, agentic AI" },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Un an de conseil Data & IA chez TNP pour le secteur bancaire, après un outil de modélisation livré chez Aiguebelle.",
-      en: "Final year at Centrale Lyon. One year of Data & AI consulting at TNP for the banking sector, after a modelling tool delivered at Aiguebelle.",
+      fr: "Data science et IA, Centrale Lyon. Stage de fin d’études de 6 mois, avril 2027. Expériences : TNP Consultants, Aiguebelle, Kertys.",
+      en: "Data science and AI, Centrale Lyon. Six-month final-year internship, April 2027. Experience: TNP Consultants, Aiguebelle, Kertys.",
     },
   work: ["aiguebelle", "processmate", "bearings", "open-banking"],
   cv: cv("CV-Aymar-Ouedraogo", "Resume-Aymar-Ouedraogo"),
@@ -396,6 +398,7 @@ export const lenses: Record<string, Lens> = {
   ai: {
     title: { fr: "Data Scientist · IA agentique", en: "Data Scientist · Agentic AI" },
     headline: { fr: "Des agents IA dont chaque résultat est contrôlé et mesuré.", en: "AI agents whose every result is checked and measured." },
+    fields: { fr: "IA agentique, LLM, deep learning", en: "Agentic AI, LLMs, deep learning" },
     intro: {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP à concevoir un système multi-agents pour les procédures bancaires, de l’extraction à l’évaluation.",
       en: "Final year at Centrale Lyon. One year at TNP designing a multi-agent system for banking procedures, from extraction to evaluation.",
@@ -406,6 +409,7 @@ export const lenses: Record<string, Lens> = {
   finance: {
     title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
     headline: { fr: "Des statistiques aux modèles, avec un an dans l’univers bancaire.", en: "From statistics to models, with a year in the banking world." },
+    fields: { fr: "Statistiques, séries temporelles, banque", en: "Statistics, time series, banking" },
     intro: {
       fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
       en: "Final year at Centrale Lyon. Stochastic processes, time series and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
@@ -416,6 +420,7 @@ export const lenses: Record<string, Lens> = {
   "supply-chain": {
     title: { fr: "Data & IA · Supply chain", en: "Data & AI · Supply Chain" },
     headline: { fr: "Des données de livraison aux décisions de flux.", en: "From delivery data to flow decisions." },
+    fields: { fr: "Data, simulation de flux, maintenance", en: "Data, flow simulation, maintenance" },
     intro: {
       fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
       en: "Final year at Centrale Lyon, supply chain track. Delivery modelling at Aiguebelle, flow simulation and predictive maintenance.",
@@ -426,6 +431,7 @@ export const lenses: Record<string, Lens> = {
   conseil: {
     title: { fr: "Consultant · Data & IA", en: "Consultant · Data & AI" },
     headline: { fr: "Du besoin métier à la solution livrée, devant des directeurs de banque.", en: "From the business need to the delivered solution, in front of bank directors." },
+    fields: { fr: "Data, IA, stratégie bancaire", en: "Data, AI, banking strategy" },
     intro: {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP : benchmarks, ateliers clients, propositions commerciales et un système IA déployé en interne.",
       en: "Final year at Centrale Lyon. One year at TNP: benchmarks, client workshops, commercial proposals and an AI system deployed internally.",
@@ -435,8 +441,15 @@ export const lenses: Record<string, Lens> = {
   },
 };
 
+/** The four facts beside the headline; the fourth, the fields, depends on the profile. */
+export const glance: { name: T; value: T }[] = [
+  { name: { fr: "Recherche", en: "Looking for" }, value: { fr: "Stage de fin d’études, 6 mois", en: "Final-year internship, 6 months" } },
+  { name: { fr: "Début", en: "Start" }, value: { fr: "Avril 2027", en: "April 2027" } },
+  { name: { fr: "École", en: "School" }, value: { fr: "Centrale Lyon, dernière année", en: "Centrale Lyon, final year" } },
+];
+
 export const ui = {
-  available: { fr: "Disponible pour un stage de fin d’études de 6 mois, à partir d’avril 2027", en: "Available for a 6-month final-year internship from April 2027" },
+  fields: { fr: "Domaines", en: "Fields" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },

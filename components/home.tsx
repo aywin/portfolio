@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { certificates, competitions, education, experience, otherProjects, projects, skills, ui, type Lens, type Slug } from "@/lib/content";
+import { certificates, competitions, education, experience, glance, otherProjects, projects, skills, ui, type Lens, type Slug } from "@/lib/content";
 import { projectPath, site, type Lang } from "@/lib/site";
 import { Contact, Header } from "./chrome";
 import { DemoConsole } from "./demo-console";
@@ -19,8 +19,11 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
             <h1 className="mt-3 text-[2.1rem] md:text-[3.1rem]">{lens.headline[lang]}</h1>
           </div>
           <div>
-            <p className="text-slate md:text-lg">{lens.intro[lang]}</p>
-            <p className="num mt-3 font-semibold">{ui.available[lang]}</p>
+            <dl className="num grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 md:text-lg">
+              {[...glance, { name: ui.fields, value: lens.fields }].map((g) => (
+                <div key={g.name.en} className="contents"><dt className="text-slate">{g.name[lang]}</dt><dd className="font-semibold">{g.value[lang]}</dd></div>
+              ))}
+            </dl>
             <div className="mt-5 flex flex-wrap gap-3">
               <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-solid">{ui.cv[lang]}</TrackedLink>
               <a href="#projects" className="btn btn-line">{ui.seeProjects[lang]}</a>
