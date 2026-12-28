@@ -24,6 +24,7 @@ p { text-wrap: pretty; }
 .panel-processmate { --color-paper: #eef2f0; --color-line: #d5dfda; --color-error: #2f6b58; --mark: #d3e6dd; }
 .panel-bearings { --color-paper: #f2f2ee; --color-line: #dededa; --color-error: #a94a45; }
 .panel-open-banking { --color-paper: #eff2f7; --color-line: #d6dce8; --color-error: #45609a; }
+.panel-climate { --color-paper: #eef3f4; --color-line: #cfdadc; --color-error: #1f6f78; }
 .panel-goldratt { --color-paper: #f5f1f3; --color-line: #e3d9dd; --color-error: #8f4f63; }
 
 @layer components {

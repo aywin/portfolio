@@ -4,7 +4,7 @@ import type { Lang } from "./site";
 type T = Record<Lang, string>;
 type TL = Record<Lang, string[]>;
 
-export type Slug = "aiguebelle" | "processmate" | "bearings" | "open-banking" | "goldratt";
+export type Slug = "aiguebelle" | "processmate" | "bearings" | "open-banking" | "goldratt" | "climate";
 
 export type Project = {
   slug: Slug;
@@ -187,6 +187,48 @@ export const projects: Record<Slug, Project> = {
     ],
   },
 
+  climate: {
+    slug: "climate",
+    tab: { fr: "Population et climat", en: "Population and climate" },
+    client: "Projet enjeux",
+    title: { fr: "Un passage trop étroit peut éteindre une population", en: "A passage too narrow can wipe out a population" },
+    text: {
+      fr: "Une espèce doit suivre un climat qui se déplace vers le nord. Équation de réaction-diffusion résolue par éléments finis avec FreeFEM, pour deux lois de croissance et trois géométries, puis comparée à un article publié.",
+      en: "A species has to follow a climate that moves north. Reaction-diffusion equation solved with finite elements in FreeFEM, for two growth laws and three geometries, then compared with a published article.",
+    },
+    tags: { fr: ["EDP", "Éléments finis", "Simulation"], en: ["PDE", "Finite elements", "Simulation"] },
+    context: { fr: "Projet enjeux, équipe de cinq. Avril 2025", en: "Team project, five students. April 2025" },
+    goal: { fr: "Mesurer l’effet d’un passage étroit sur la survie d’une population face au changement climatique.", en: "Measure how a narrow passage affects the survival of a population facing climate change." },
+    facts: [
+      { value: { fr: "6", en: "6" }, label: { fr: "cas simulés", en: "cases simulated" } },
+      { value: { fr: "2 km", en: "2 km" }, label: { fr: "de passage : extinction avec effet Allee", en: "passage: extinction with the Allee effect" } },
+    ],
+    tools: { fr: "FreeFEM, éléments finis P2, Euler implicite", en: "FreeFEM, P2 finite elements, implicit Euler" },
+    detail: [
+      {
+        title: { fr: "Modèle", en: "Model" },
+        items: {
+          fr: ["Équation de réaction-diffusion en deux dimensions", "Zone favorable de 30 km qui avance de 2,5 km par an", "Deux croissances : logistique, et avec seuil critique (effet Allee)"],
+          en: ["Reaction-diffusion equation in two dimensions", "Favourable zone of 30 km moving 2.5 km a year", "Two growth laws: logistic, and with a critical threshold (Allee effect)"],
+        },
+      },
+      {
+        title: { fr: "Calcul", en: "Computation" },
+        items: {
+          fr: ["Éléments finis P2 et schéma d’Euler semi-implicite sous FreeFEM", "Phase de relaxation, puis 30 ans de simulation", "Trois géométries : rectangle, passage étroit, passage évasé"],
+          en: ["P2 finite elements and semi-implicit Euler scheme in FreeFEM", "Relaxation phase, then 30 years of simulation", "Three geometries: rectangle, narrow passage, widening passage"],
+        },
+      },
+      {
+        title: { fr: "Résultat", en: "Result" },
+        items: {
+          fr: ["Croissance logistique : la population franchit le passage et se rétablit", "Effet Allee : extinction avec un passage de 2 km", "Une ouverture progressive suffit à la sauver", "Résultats cohérents avec Roques et al. (2008)"],
+          en: ["Logistic growth: the population gets through and recovers", "Allee effect: extinction with a 2 km passage", "A gradual opening is enough to save it", "Results consistent with Roques et al. (2008)"],
+        },
+      },
+    ],
+  },
+
   goldratt: {
     slug: "goldratt",
     tab: { fr: "Jeu de dés", en: "Dice game" },
@@ -239,6 +281,16 @@ export const otherProjects: { title: T; text: T; tools: T }[] = [
     title: { fr: "Excellence opérationnelle, projet intégratif", en: "Operational excellence, integrative project" },
     text: { fr: "Mission en cabinet de six, en compétition, pour un industriel du nucléaire : saturation des ateliers, 3 500 m² à libérer pour 7 machines.", en: "Consulting team of six, in competition, for a nuclear manufacturer: saturated workshops, 3,500 m² to free for 7 machines." },
     tools: { fr: "Diagnostic, proposition commerciale, classeur d’analyse", en: "Diagnosis, commercial proposal, analysis workbook" },
+  },
+  {
+    title: { fr: "Chaîne logistique auto et moto sous Simio", en: "Car and motorbike supply chain in Simio" },
+    text: { fr: "Simulation à événements discrets, en équipe de quatre : production de pièces, transport, assemblage et livraison, sur deux scénarios de demande.", en: "Discrete-event simulation in a team of four: parts production, transport, assembly and delivery, under two demand scenarios." },
+    tools: { fr: "Simio, simulation de flux", en: "Simio, flow simulation" },
+  },
+  {
+    title: { fr: "Profils d’athlètes de décathlon", en: "Decathlon athlete profiles" },
+    text: { fr: "Analyse en composantes principales sur 41 performances et dix épreuves : cinq axes conservent 81,6 % de la variance.", en: "Principal component analysis on 41 performances and ten events: five axes keep 81.6% of the variance." },
+    tools: { fr: "Python, scikit-learn, Matplotlib, Seaborn", en: "Python, scikit-learn, Matplotlib, Seaborn" },
   },
   {
     title: { fr: "Données génomiques du cancer du côlon", en: "Colon cancer genomic data" },
@@ -298,6 +350,12 @@ export const skills: { title: T; tools: T; proof: T; slug?: Slug }[] = [
     slug: "bearings",
   },
   {
+    title: { fr: "Modélisation mathématique et simulation", en: "Mathematical modelling and simulation" },
+    tools: { fr: "FreeFEM, LAMMPS, Simio, EDP, processus stochastiques", en: "FreeFEM, LAMMPS, Simio, PDEs, stochastic processes" },
+    proof: { fr: "Population et climat, six cas simulés", en: "Population and climate, six cases" },
+    slug: "climate",
+  },
+  {
     title: { fr: "LLM et agents, avec évaluation", en: "LLMs and agents, with evaluation" },
     tools: { fr: "Gemini, Claude, OpenAI, Qwen, Mistral, RAG, LangChain, fine-tuning, Hugging Face", en: "Gemini, Claude, OpenAI, Qwen, Mistral, RAG, LangChain, fine-tuning, Hugging Face" },
     proof: { fr: "ProcessMate, 10 procédures de référence", en: "ProcessMate, 10 reference procedures" },
@@ -345,7 +403,7 @@ export const general: Lens = {
       fr: "Dernière année à Centrale Lyon. Un an de conseil Data & IA chez TNP pour le secteur bancaire, après un outil de modélisation livré chez Aiguebelle.",
       en: "Final year at Centrale Lyon. One year of Data & AI consulting at TNP for the banking sector, after a modelling tool delivered at Aiguebelle.",
     },
-  work: ["aiguebelle", "processmate", "bearings", "open-banking", "goldratt"],
+  work: ["aiguebelle", "processmate", "bearings", "climate", "open-banking", "goldratt"],
   cv: cv("CV-Aymar-Ouedraogo", "Resume-Aymar-Ouedraogo"),
 };
 
@@ -358,17 +416,17 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP à concevoir un système multi-agents pour les procédures bancaires, de l’extraction à l’évaluation.",
       en: "Final year at Centrale Lyon. One year at TNP designing a multi-agent system for banking procedures, from extraction to evaluation.",
     },
-    work: ["processmate", "bearings", "aiguebelle", "open-banking", "goldratt"],
+    work: ["processmate", "bearings", "aiguebelle", "climate", "open-banking", "goldratt"],
     cv: general.cv,
   },
   finance: {
     title: { fr: "Data Scientist · Banque et finance", en: "Data Scientist · Quantitative Methods" },
     headline: { fr: "Des statistiques aux modèles, avec un an dans l’univers bancaire.", en: "From statistics to models, with a year in the banking world." },
     intro: {
-      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
-      en: "Final year at Centrale Lyon. Stochastic processes, time series and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
+      fr: "Dernière année à Centrale Lyon. Processus stochastiques, séries temporelles, EDP et simulation, et un an de conseil Data & IA chez TNP pour le secteur bancaire.",
+      en: "Final year at Centrale Lyon. Stochastic processes, time series, PDEs and simulation, and one year of Data & AI consulting at TNP for the banking sector.",
     },
-    work: ["aiguebelle", "open-banking", "processmate", "goldratt", "bearings"],
+    work: ["aiguebelle", "climate", "open-banking", "goldratt", "processmate", "bearings"],
     cv: cv("CV-Aymar-Ouedraogo-Finance", "Resume-Aymar-Ouedraogo-Quantitative"),
   },
   "supply-chain": {
@@ -378,7 +436,7 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon, volet supply chain. Modélisation des livraisons chez Aiguebelle, simulation de flux et maintenance prédictive.",
       en: "Final year at Centrale Lyon, supply chain track. Delivery modelling at Aiguebelle, flow simulation and predictive maintenance.",
     },
-    work: ["aiguebelle", "goldratt", "bearings", "processmate", "open-banking"],
+    work: ["aiguebelle", "goldratt", "bearings", "processmate", "climate", "open-banking"],
     cv: cv("CV-Aymar-Ouedraogo-Supply-Chain", "Resume-Aymar-Ouedraogo-Supply-Chain"),
   },
   conseil: {
@@ -388,7 +446,7 @@ export const lenses: Record<string, Lens> = {
       fr: "Dernière année à Centrale Lyon. Un an chez TNP : benchmarks, ateliers clients, propositions commerciales et un système IA déployé en interne.",
       en: "Final year at Centrale Lyon. One year at TNP: benchmarks, client workshops, commercial proposals and an AI system deployed internally.",
     },
-    work: ["processmate", "open-banking", "aiguebelle", "goldratt", "bearings"],
+    work: ["processmate", "open-banking", "aiguebelle", "goldratt", "bearings", "climate"],
     cv: cv("CV-Aymar-Ouedraogo-Conseil", "Resume-Aymar-Ouedraogo-Consulting"),
   },
 };

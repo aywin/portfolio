@@ -78,7 +78,24 @@ function Dice() {
   );
 }
 
-const thumbs: Record<Slug, () => React.ReactNode> = { aiguebelle: Deliveries, processmate: Process, bearings: Bearing, "open-banking": OpenBanking, goldratt: Dice };
+/** The territory seen from above, south on the left: a dense group, the passage, a few arrivals. */
+function Climate() {
+  const top = "M24 40H214V94H240L330 40H464", bottom = "M24 180H214V126H240L330 180H464";
+  return (
+    <>
+      <path d={`${top}V180H330L240 126H214V180H24Z`} fill={white} />
+      <rect x="70" y="40" width="144" height="140" fill={accent} opacity="0.85" />
+      <rect x="24" y="40" width="46" height="140" fill={accent} opacity="0.25" />
+      <path d="M214 94H240L286 67V153L240 126H214Z" fill={accent} opacity="0.45" />
+      <path d="M286 67L330 40V180L286 153Z" fill={accent} opacity="0.2" />
+      <path d={top} fill="none" stroke={ink} strokeWidth="3" /><path d={bottom} fill="none" stroke={ink} strokeWidth="3" />
+      <rect x="112" y="26" width="196" height="168" fill="none" stroke={ink} strokeWidth="2" strokeDasharray="7 6" />
+      <path d="M392 110H436M426 100L436 110L426 120" fill="none" stroke={ink} strokeWidth="3" />
+    </>
+  );
+}
+
+const thumbs: Record<Slug, () => React.ReactNode> = { aiguebelle: Deliveries, processmate: Process, bearings: Bearing, "open-banking": OpenBanking, goldratt: Dice, climate: Climate };
 
 export function Thumb({ slug }: { slug: Slug }) {
   const T = thumbs[slug];
