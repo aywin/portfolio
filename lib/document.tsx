@@ -4,12 +4,12 @@ import localFont from "next/font/local";
 import { general, projects, type Lens, type Slug } from "./content";
 import { homePath, projectPath, site, type Lang } from "./site";
 
-const instrument = localFont({ variable: "--font-instrument", src: "../fonts/InstrumentSans.woff2", weight: "400 700" });
+const bricolage = localFont({ variable: "--font-bricolage", src: "../fonts/BricolageGrotesque.woff2", weight: "200 800" });
 
 /** One root layout per language, so <html lang> is right and browsers do not translate the page. */
 export function Document({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} translate="no" className={instrument.variable} data-scroll-behavior="smooth">
+    <html lang={lang} translate="no" className={bricolage.variable} data-scroll-behavior="smooth">
       <body>
         {children}
         <Analytics />

@@ -2,39 +2,45 @@
 
 @theme {
   --color-paper: #ffffff;
-  --color-mist: #f3f6f9;
-  --color-line: #dfe5eb;
-  --color-slate: #566375;
-  --color-ink: #1e2a3a;
-  --color-accent: #2b5d94;
-  --color-error: #a94a55;
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --color-mist: #eef2fa;
+  --color-band: #eef2fa;
+  --color-school: #c9d6ee;
+  --color-line: #cdd7e8;
+  --color-slate: #4a5875;
+  --color-ink: #12213f;
+  --color-accent: #14306b;
+  --color-spot: #c2410c;
+  --color-error: #b03a0b;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: var(--color-accent); text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--color-ink); color: #fff; }
 
-/* Demo panels: a very light tint and one muted accent per project. The page itself stays neutral. */
-.panel { border-radius: 1rem; background: var(--color-paper); --color-mist: #ffffff; }
-.panel-aiguebelle { --color-paper: #f5f1ed; --color-line: #e2d8d0; --color-error: #95522f; --bar: #d3bdad; }
-.panel-processmate { --color-paper: #eef2f0; --color-line: #d5dfda; --color-error: #2f6b58; --mark: #d3e6dd; }
-.panel-bearings { --color-paper: #f2f2ee; --color-line: #dededa; --color-error: #a94a45; }
-.panel-open-banking { --color-paper: #eff2f7; --color-line: #d6dce8; --color-error: #45609a; }
-.panel-climate { --color-paper: #eef3f4; --color-line: #cfdadc; --color-error: #1f6f78; }
-.panel-goldratt { --color-paper: #f5f1f3; --color-line: #e3d9dd; --color-error: #8f4f63; }
+/* Demo panels: a clear tint and an accent per project. */
+.panel { border-radius: 0.5rem; background: var(--color-paper); --color-mist: #ffffff; }
+.panel-aiguebelle { --color-paper: #fff0e6; --color-line: #f1cfba; --color-error: #b03a0b; --bar: #f3b48f; }
+.panel-processmate { --color-paper: #dfe8f8; --color-line: #bccbe8; --color-error: #14306b; --mark: #ffd3b5; }
+.panel-bearings { --color-paper: #e3f1ec; --color-line: #bcd9ce; --color-error: #c2410c; }
+.panel-open-banking { --color-paper: #ece8fa; --color-line: #cfc6ee; --color-error: #4c3a9c; }
+.panel-climate { --color-paper: #dff1f3; --color-line: #b6d9dd; --color-error: #0b6570; }
+.panel-goldratt { --color-paper: #fdeedb; --color-line: #eccfa6; --color-error: #b03a0b; }
 
 @layer components {
+  .name { font-size: clamp(3.6rem, 11.2vw, 8.6rem); line-height: 0.9; letter-spacing: -0.035em; }
+  .big { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1; letter-spacing: -0.03em; }
   .tag { border-radius: 999px; background: var(--color-mist); padding: 0.2rem 0.7rem; font-size: 0.9rem; color: var(--color-slate); }
   .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
   .link { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   .link:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.25rem; border: 1px solid var(--color-line); border-radius: 0.6rem; background: #fff; font-weight: 600; cursor: pointer; }
-  .btn-solid { background: var(--color-accent, #2b5d94); border-color: var(--color-accent, #2b5d94); color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.25rem; border: 2px solid var(--color-line); border-radius: 0.4rem; background: #fff; font-weight: 600; cursor: pointer; }
+  .btn-solid { background: var(--color-accent, #14306b); border-color: var(--color-accent, #14306b); color: #fff; }
   .btn-solid:hover { opacity: 0.88; }
+  .btn-line { border-color: var(--color-accent); color: var(--color-accent); }
   .btn-line:hover { background: var(--color-mist); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .num { font-variant-numeric: lining-nums tabular-nums; }

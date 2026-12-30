@@ -19,7 +19,7 @@ export function ProjectPage({ slug, lang }: { slug: Slug; lang: Lang }) {
         <div className="grid gap-x-14 gap-y-5 md:grid-cols-[7fr_5fr] md:items-end">
           <div>
             <p className="num text-slate">{p.context[lang]}</p>
-            <h1 className="mt-2 text-[1.9rem] md:text-[2.6rem]">{p.title[lang]}</h1>
+            <h1 className="mt-2 big">{p.title[lang]}</h1>
           </div>
           <p className="md:text-lg">{p.text[lang]}</p>
         </div>

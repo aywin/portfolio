@@ -99,5 +99,5 @@ const thumbs: Record<Slug, () => React.ReactNode> = { aiguebelle: Deliveries, pr
 
 export function Thumb({ slug }: { slug: Slug }) {
   const T = thumbs[slug];
-  return <div className={`panel panel-${slug} p-3 md:p-5`}><svg viewBox="0 0 488 220" className="w-full" aria-hidden="true"><T /></svg></div>;
+  return <div className={`panel panel-${slug} p-4 md:p-7`}><svg viewBox="0 0 488 220" className="w-full" aria-hidden="true"><T /></svg></div>;
 }

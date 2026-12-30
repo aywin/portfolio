@@ -290,9 +290,11 @@ export const otherProjects: { title: T; text: T; tools: T }[] = [
 ];
 
 /** CV style, most recent first: each line is something done, with its purpose or its measure. */
-export const experience: { place: string; role: T; dates: T; points: TL }[] = [
+export const experience: { place: string; role: T; dates: T; points: TL; id: string; slug?: Slug }[] = [
   {
     place: "TNP Consultants",
+    id: "tnp",
+    slug: "processmate",
     role: { fr: "Consultant junior, Data & IA (césure)", en: "Junior Consultant, Data & AI (gap year)" },
     dates: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" },
     points: {
@@ -302,6 +304,8 @@ export const experience: { place: string; role: T; dates: T; points: TL }[] = [
   },
   {
     place: "Aiguebelle",
+    id: "aiguebelle",
+    slug: "aiguebelle",
     role: { fr: "Assistant ingénieur, Data Science", en: "Data Science Engineering Intern" },
     dates: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" },
     points: {
@@ -311,6 +315,7 @@ export const experience: { place: string; role: T; dates: T; points: TL }[] = [
   },
   {
     place: "Kertys",
+    id: "kertys",
     role: { fr: "Stage d’été, Data Science", en: "Data Science Summer Intern" },
     dates: { fr: "Juillet à août 2024", en: "Jul to Aug 2024" },
     points: {
@@ -431,28 +436,30 @@ export const lenses: Record<string, Lens> = {
   },
 };
 
-/** The facts beside the brief. */
-export const glance: { name: T; value: T }[] = [
-  { name: { fr: "Recherche", en: "Looking for" }, value: { fr: "Stage de fin d’études, 6 mois", en: "Final-year internship, 6 months" } },
-  { name: { fr: "Début", en: "Start" }, value: { fr: "Avril 2027", en: "April 2027" } },
-  { name: { fr: "École", en: "School" }, value: { fr: "Centrale Lyon, dernière année", en: "Centrale Lyon, final year" } },
+/** The career band on the home page. Months count from September 2023. */
+type Step = { kind: "school" | "job" | "next"; place: string; from: number; to: number; when: T; text: T; id?: string; label?: number; width?: string };
+export const timeline: Step[] = [
+  { kind: "school", place: "Centrale Casablanca", from: 0, to: 22, when: { fr: "2023-2025", en: "2023-2025" }, text: { fr: "", en: "" } },
+  { kind: "school", place: "Centrale Lyon", from: 36, to: 48, when: { fr: "2026-2027", en: "2026-2027" }, text: { fr: "", en: "" } },
+  { kind: "job", place: "Kertys", id: "kertys", from: 10, to: 12, width: "12rem", when: { fr: "Été 2024", en: "Summer 2024" }, text: { fr: "Recommandation de produits bancaires", en: "Banking product recommendation" } },
+  { kind: "job", place: "Aiguebelle", id: "aiguebelle", from: 19, to: 23, width: "12.5rem", when: { fr: "Avril 2025", en: "April 2025" }, text: { fr: "Modèles de livraison en production", en: "Delivery models in production" } },
+  { kind: "job", place: "TNP Consultants", id: "tnp", from: 23, to: 36, label: 29, width: "17rem", when: { fr: "Août 2025", en: "August 2025" }, text: { fr: "Conseil data et IA pour des banques, système multi-agents", en: "Data and AI consulting for banks, multi-agent system" } },
+  { kind: "next", place: "Vous ?", from: 43, to: 49, when: { fr: "Avril 2027", en: "April 2027" }, text: { fr: "Stage de 6 mois", en: "6-month internship" } },
 ];
 
 export const ui = {
+  path: { fr: "Parcours", en: "Career path" },
+  write: { fr: "Me contacter", en: "Contact me" },
   projects: { fr: "Projets", en: "Projects" },
   experience: { fr: "Expérience", en: "Experience" },
   contact: { fr: "Contact", en: "Contact" },
-  try: { fr: "À essayer", en: "Try it" },
   see: { fr: "Voir le projet", en: "See the project" },
   tools: { fr: "Outils", en: "Tools" },
-  others: { fr: "Autres projets", en: "Other projects" },
   education: { fr: "Formation", en: "Education" },
-  skills: { fr: "Compétences, preuves à l’appui", en: "Skills, with evidence" },
+  skills: { fr: "Compétences", en: "Skills" },
   competitions: { fr: "Compétitions", en: "Competitions" },
   certificates: { fr: "Certificats et langues", en: "Certificates and languages" },
-  seeProjects: { fr: "Voir les projets", en: "See the projects" },
   cv: { fr: "Télécharger le CV", en: "Download CV" },
   next: { fr: "Projet suivant", en: "Next project" },
-  talk: { fr: "Un stage, un projet, une question ?", en: "An internship, a project, a question?" },
-  availability: { fr: "Stage de fin d’études de 6 mois, à partir d’avril 2027.", en: "Six-month final-year internship, from April 2027." },
+  talk: { fr: "Stage de fin d’études, 6 mois dès avril 2027", en: "Final-year internship, 6 months from April 2027" },
 } satisfies Record<string, T>;

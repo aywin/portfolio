@@ -1,127 +1,103 @@
 import Link from "next/link";
-import { certificates, competitions, education, experience, glance, otherProjects, projects, skills, ui, type Lens, type Slug } from "@/lib/content";
+import { certificates, competitions, education, experience, otherProjects, projects, skills, ui, type Lens, type Slug } from "@/lib/content";
 import { projectPath, site, type Lang } from "@/lib/site";
 import { Contact, Header } from "./chrome";
-import { DemoConsole } from "./demo-console";
-import { Facts } from "./facts";
+import { Portrait } from "./portrait";
 import { Thumb } from "./thumbs";
+import { Timeline } from "./timeline";
 import { TrackedLink } from "./tracked-link";
+import { Visual } from "./visuals";
 
 export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: string }) {
-  const rest = (Object.keys(projects) as Slug[]).filter((s) => !lens.work.includes(s));
+  // Projects done in a job are shown with that job; the others follow the order of the profile.
+  const told = experience.map((e) => e.slug);
+  const work = [...new Set([...lens.work, ...(Object.keys(projects) as Slug[])])].filter((s) => !told.includes(s));
   return (
     <>
-      <Header lang={lang} other={other} />
+      <Header lang={lang} other={other} home />
       <main>
-        <section className="wrap grid gap-x-14 gap-y-5 pt-9 pb-8 md:grid-cols-[7fr_5fr] md:items-end md:pt-12 md:pb-9">
+        <section className="wrap flex flex-wrap-reverse items-end justify-between gap-x-14 gap-y-8 pt-6 pb-12 md:flex-nowrap md:pt-8 md:pb-14">
           <div>
-            <p className="font-semibold text-accent">{site.name}</p>
-            <h1 className="mt-3 text-[2rem] md:text-[2.6rem]">{lens.title[lang]}</h1>
-            <p className="mt-4 text-lg md:text-xl">{lens.intro[lang]}</p>
-          </div>
-          <div>
-            <dl className="num grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 md:text-lg">
-              {glance.map((g) => (
-                <div key={g.name.en} className="contents"><dt className="text-slate">{g.name[lang]}</dt><dd className="font-semibold">{g.value[lang]}</dd></div>
-              ))}
-            </dl>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <h1 className="name" translate="no">Aymar<br />Ouedraogo</h1>
+            <p className="mt-6 text-2xl leading-tight font-semibold md:mt-8 md:text-[1.75rem]">{lens.title[lang]}</p>
+            <p className="mt-3 max-w-2xl text-lg">{lens.intro[lang]}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-solid">{ui.cv[lang]}</TrackedLink>
-              <a href="#projects" className="btn btn-line">{ui.seeProjects[lang]}</a>
+              <a href="#contact" className="btn btn-line">{ui.write[lang]}</a>
             </div>
           </div>
+          <Portrait />
         </section>
 
-        <section id="experience" className="wrap pt-5 md:pt-6">
-          <h2 className="text-2xl md:text-3xl">{ui.experience[lang]}</h2>
-          <div className="mt-4 border-b border-line">
-            {experience.map((e) => (
-              <article key={e.place} className="num grid gap-x-10 gap-y-2.5 border-t border-line py-5 md:grid-cols-[4fr_9fr]">
+        <Timeline lang={lang} />
+
+        <section id="experience" className="wrap pt-16 md:pt-24">
+          <h2 className="big">{ui.experience[lang]}</h2>
+          {experience.map((e) => (
+            <article key={e.place} id={e.id} className="mt-12 md:mt-16">
+              <div className="num grid gap-x-14 gap-y-4 md:grid-cols-[5fr_8fr]">
                 <div>
-                  <h3 className="text-xl" translate="no">{e.place}</h3>
-                  <p className="mt-0.5 font-semibold">{e.role[lang]}</p>
+                  <h3 className="text-3xl md:text-[2.2rem]" translate="no">{e.place}</h3>
+                  <p className="mt-1.5 text-lg font-semibold">{e.role[lang]}</p>
                   <p className="text-slate">{e.dates[lang]}</p>
+                  {e.slug && <p className="mt-3"><Link href={projectPath(lang, e.slug)} className="link inline-block py-1" aria-label={`${ui.see[lang]} : ${projects[e.slug].title[lang]}`}>{ui.see[lang]}</Link></p>}
                 </div>
-                <ul className="points">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
-              </article>
-            ))}
-          </div>
+                <ul className="points text-lg">{e.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+              {e.slug && <div className={`panel panel-${e.slug} mt-7 p-4 sm:p-6 md:p-9`}><Visual slug={e.slug} lang={lang} /></div>}
+            </article>
+          ))}
         </section>
 
-        <section className="wrap pt-14 md:pt-20"><DemoConsole slugs={lens.work.filter((s) => s !== "open-banking")} lang={lang} /></section>
-
-        <section id="projects" className="wrap pt-16 md:pt-24">
-          <h2 className="text-3xl md:text-4xl">{ui.projects[lang]}</h2>
-          <div className="mt-7 grid gap-x-10 gap-y-12 md:mt-9 md:grid-cols-2 md:gap-y-16">
-            {lens.work.map((slug, i) => {
+        <section id="projects" className="wrap pt-20 md:pt-28">
+          <h2 className="big">{ui.projects[lang]}</h2>
+          <div className="mt-9 grid gap-x-10 gap-y-14 md:mt-12 md:grid-cols-2">
+            {work.map((slug) => {
               const p = projects[slug];
               return (
-                <article key={slug} className={i === lens.work.length - 1 && i % 2 === 0 ? "md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-x-10" : ""}>
-                  <Thumb slug={slug} />
-                  <div>
-                  <h3 className="mt-5 text-[1.35rem] md:text-2xl"><Link href={projectPath(lang, slug)} className="hover:underline">{p.title[lang]}</Link></h3>
-                  <p className="num mt-1.5 text-slate">{p.context[lang]}</p>
+                <article key={slug}>
+                  <Link href={projectPath(lang, slug)} tabIndex={-1} aria-hidden="true"><Thumb slug={slug} /></Link>
+                  <h3 className="mt-5 text-2xl md:text-[1.75rem]"><Link href={projectPath(lang, slug)} className="hover:underline">{p.title[lang]}</Link></h3>
+                  <p className="num mt-2 text-slate">{p.context[lang]}</p>
                   <p className="mt-3">{p.text[lang]}</p>
-                  {p.facts && <div className="mt-4"><Facts facts={p.facts} lang={lang} /></div>}
-                  <ul className="mt-4 flex flex-wrap gap-2">{p.tags[lang].map((t) => <li key={t} className="tag">{t}</li>)}</ul>
-                  <p className="mt-3"><Link href={projectPath(lang, slug)} className="link inline-block py-1" aria-label={`${ui.see[lang]} : ${p.title[lang]}`}>{ui.see[lang]}</Link></p>
-                  </div>
+                  <p className="mt-2 font-semibold">{p.tags[lang].join(", ")}</p>
                 </article>
               );
             })}
           </div>
-        </section>
-
-        <section className="wrap pt-16 md:pt-24">
-          <h2 className="text-3xl md:text-4xl">{ui.skills[lang]}</h2>
-          <ul className="mt-6 border-b border-line">
-            {skills.map((s) => (
-              <li key={s.title.en} className="num grid gap-x-8 gap-y-1 border-t border-line py-4 md:grid-cols-[4fr_5fr_4fr] md:items-baseline">
-                <h3 className="text-lg font-semibold! tracking-normal!">{s.title[lang]}</h3>
-                <p className="text-slate">{s.tools[lang]}</p>
-                {s.slug ? <p><Link href={projectPath(lang, s.slug)} className="link">{s.proof[lang]}</Link></p> : <p>{s.proof[lang]}</p>}
-              </li>
-            ))}
+          <ul className="num mt-14 grid gap-x-10 gap-y-7 md:grid-cols-2">
+            {otherProjects.map((o) => <li key={o.title.en}><p className="text-lg font-bold">{o.title[lang]}</p><p className="mt-1">{o.text[lang]}</p><p className="mt-1 text-slate">{o.tools[lang]}</p></li>)}
           </ul>
         </section>
 
-        <section className="wrap grid gap-x-10 gap-y-10 pt-16 md:grid-cols-3 md:pt-24">
-          <div>
-            <h2 className="text-xl md:text-2xl">{ui.education[lang]}</h2>
-            <ul className="mt-4 grid gap-4">
-              {education.map((e) => (
-                <li key={e.place}><p className="font-semibold" translate="no">{e.place}</p><p className="num text-slate">{e.dates}</p><p className="mt-1">{e.text[lang]}</p></li>
+        <section className="mt-20 bg-band py-16 md:mt-28 md:py-20">
+          <div className="wrap">
+            <h2 className="big">{ui.skills[lang]}</h2>
+            <ul className="mt-9 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+              {skills.map((s) => (
+                <li key={s.title.en}>
+                  <h3 className="text-xl">{s.title[lang]}</h3>
+                  <p className="mt-1.5">{s.tools[lang]}</p>
+                  <p className="num mt-1.5">{s.slug ? <Link href={projectPath(lang, s.slug)} className="link">{s.proof[lang]}</Link> : s.proof[lang]}</p>
+                </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h2 className="text-xl md:text-2xl">{ui.competitions[lang]}</h2>
-            <dl className="mt-4 grid gap-4">
-              {competitions.map((c) => <div key={c.title.en}><dt className="font-semibold">{c.title[lang]}</dt><dd className="num">{c.text[lang]}</dd></div>)}
-            </dl>
-          </div>
-          <div>
-            <h2 className="text-xl md:text-2xl">{ui.certificates[lang]}</h2>
-            <ul className="mt-4 grid gap-1.5">{certificates[lang].map((c) => <li key={c}>{c}</li>)}</ul>
-          </div>
         </section>
 
-        <section className="wrap pt-16 md:pt-24">
-          <h2 className="text-xl md:text-2xl">{ui.others[lang]}</h2>
-          <ul className="num mt-4 border-b border-line">
-            {rest.map((slug) => (
-              <li key={slug} className="grid gap-x-8 gap-y-1 border-t border-line py-3 md:grid-cols-[4fr_9fr]">
-                <p><Link href={projectPath(lang, slug)} className="link">{projects[slug].tab[lang]}</Link></p>
-                <p className="text-slate">{projects[slug].title[lang]}. {projects[slug].tags[lang].join(", ")}.</p>
-              </li>
-            ))}
-            {otherProjects.map((o) => (
-              <li key={o.title.en} className="grid gap-x-8 gap-y-1 border-t border-line py-3 md:grid-cols-[4fr_9fr]">
-                <p className="font-semibold">{o.title[lang]}</p>
-                <p className="text-slate">{o.text[lang]}</p>
-              </li>
-            ))}
-          </ul>
+        <section className="wrap grid gap-x-12 gap-y-12 pt-16 md:grid-cols-3 md:pt-20">
+          <div>
+            <h2 className="text-2xl md:text-3xl">{ui.education[lang]}</h2>
+            <ul className="mt-5 grid gap-5">{education.map((e) => <li key={e.place}><p className="text-lg font-bold" translate="no">{e.place}</p><p className="num text-slate">{e.dates}</p><p className="mt-1">{e.text[lang]}</p></li>)}</ul>
+          </div>
+          <div>
+            <h2 className="text-2xl md:text-3xl">{ui.competitions[lang]}</h2>
+            <dl className="mt-5 grid gap-5">{competitions.map((c) => <div key={c.title.en}><dt className="text-lg font-bold">{c.title[lang]}</dt><dd className="num">{c.text[lang]}</dd></div>)}</dl>
+          </div>
+          <div>
+            <h2 className="text-2xl md:text-3xl">{ui.certificates[lang]}</h2>
+            <ul className="mt-5 grid gap-2 text-lg">{certificates[lang].map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
         </section>
       </main>
       <Contact lang={lang} cv={lens.cv[lang]} />
