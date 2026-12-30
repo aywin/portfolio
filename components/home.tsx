@@ -16,10 +16,10 @@ export function Home({ lens, lang, other }: { lens: Lens; lang: Lang; other: str
     <>
       <Header lang={lang} other={other} home />
       <main>
-        <section className="wrap flex flex-wrap-reverse items-end justify-between gap-x-14 gap-y-8 pt-6 pb-12 md:flex-nowrap md:pt-8 md:pb-14">
+        <section className="wrap flex flex-wrap-reverse items-end justify-between gap-x-14 gap-y-8 pt-6 pb-12 md:flex-nowrap md:pt-4 md:pb-12">
           <div>
             <h1 className="name" translate="no">Aymar<br />Ouedraogo</h1>
-            <p className="mt-6 text-2xl leading-tight font-semibold md:mt-8 md:text-[1.75rem]">{lens.title[lang]}</p>
+            <p className="mt-6 text-2xl leading-tight font-semibold md:mt-6 md:text-[1.75rem]">{lens.title[lang]}</p>
             <p className="mt-3 max-w-2xl text-lg">{lens.intro[lang]}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <TrackedLink event="CV" href={lens.cv[lang]} className="btn btn-solid">{ui.cv[lang]}</TrackedLink>
