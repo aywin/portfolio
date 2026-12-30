@@ -437,13 +437,14 @@ export const lenses: Record<string, Lens> = {
 };
 
 /** The career band on the home page. Months count from September 2023. */
-type Step = { kind: "school" | "job" | "next"; place: string; from: number; to: number; when: T; text: T; id?: string; label?: number; width?: string };
+type Step = { kind: "school" | "gap" | "job" | "next"; place: string; placeEn?: string; length?: T; from: number; to: number; when: T; text: T; id?: string; label?: number; width?: string };
 export const timeline: Step[] = [
-  { kind: "school", place: "Centrale Casablanca", from: 0, to: 22, when: { fr: "Sept. 2023 à 2025", en: "Sept 2023 to 2025" }, text: { fr: "", en: "" } },
+  { kind: "school", place: "Centrale Casablanca", from: 0, to: 23, when: { fr: "Sept. 2023 à 2025", en: "Sept 2023 to 2025" }, text: { fr: "", en: "" } },
+  { kind: "gap", place: "Année de césure", placeEn: "Gap year", from: 23, to: 36, when: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" }, text: { fr: "chez TNP", en: "at TNP" } },
   { kind: "school", place: "Centrale Lyon", from: 36, to: 48, when: { fr: "Dès sept. 2026", en: "Sept 2026" }, text: { fr: "", en: "" } },
   { kind: "job", place: "Kertys", id: "kertys", from: 10, to: 12, width: "12rem", when: { fr: "Juillet à août 2024", en: "Jul to Aug 2024" }, text: { fr: "Recommandation de produits bancaires", en: "Banking product recommendation" } },
-  { kind: "job", place: "Aiguebelle", id: "aiguebelle", from: 19, to: 23, width: "12.5rem", when: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" }, text: { fr: "Modèles de livraison en production", en: "Delivery models in production" } },
-  { kind: "job", place: "TNP Consultants", id: "tnp", from: 23, to: 36, label: 29, width: "17rem", when: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" }, text: { fr: "Conseil data et IA pour des banques, système multi-agents", en: "Data and AI consulting for banks, multi-agent system" } },
+  { kind: "job", place: "Aiguebelle", id: "aiguebelle", from: 19, to: 23, length: { fr: "4 mois", en: "4 months" }, width: "12.5rem", when: { fr: "Avril à juillet 2025", en: "Apr to Jul 2025" }, text: { fr: "Modèles de livraison en production", en: "Delivery models in production" } },
+  { kind: "job", place: "TNP Consultants", id: "tnp", from: 23, to: 36, length: { fr: "1 an", en: "1 year" }, label: 29, width: "17rem", when: { fr: "Août 2025 à août 2026", en: "Aug 2025 to Aug 2026" }, text: { fr: "Conseil data et IA pour des banques, système multi-agents", en: "Data and AI consulting for banks, multi-agent system" } },
   { kind: "next", place: "Vous ?", from: 43, to: 49, when: { fr: "Dès avril 2027", en: "From April 2027" }, text: { fr: "Stage de 6 mois", en: "6-month internship" } },
 ];
 

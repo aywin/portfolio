@@ -5,28 +5,27 @@ import type { Lang } from "@/lib/site";
 const SPAN = 49, at = (m: number) => `${(m / SPAN) * 100}%`;
 const years = [{ y: 2023, m: 0 }, { y: 2024, m: 4 }, { y: 2025, m: 16 }, { y: 2026, m: 28 }, { y: 2027, m: 40 }];
 
-/** One month label per quarter, plus the first September. */
-const names = { fr: { 0: "janv.", 3: "avril", 6: "juil.", 9: "oct." }, en: { 0: "Jan", 3: "Apr", 6: "Jul", 9: "Oct" } } as const;
-const quarters = Array.from({ length: 15 }, (_, i) => ({ m: 4 + i * 3, q: ((i % 4) * 3) as 0 | 3 | 6 | 9 }));
+const initials = { fr: "JFMAMJJASOND", en: "JFMAMJJASOND" };
+const monthNames = (lang: Lang, i: number) => new Date(Date.UTC(2023, 8 + i, 1)).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const months = Array.from({ length: SPAN }, (_, i) => ({ i, m: (8 + i) % 12 }));
 
 export function Timeline({ lang }: { lang: Lang }) {
-  const schools = timeline.filter((t) => t.kind === "school"), jobs = timeline.filter((t) => t.kind === "job"), next = timeline.find((t) => t.kind === "next")!;
+  const schools = timeline.filter((t) => t.kind === "school" || t.kind === "gap"), jobs = timeline.filter((t) => t.kind === "job"), next = timeline.find((t) => t.kind === "next")!;
   return (
     <section aria-label={ui.path[lang]} className="bg-band py-9 md:py-11">
       <div className="wrap">
         {/* Wide screens: one band, to scale. */}
         <div className="num hidden lg:block">
           <div className="relative h-7 font-bold">{years.map(({ y, m }) => <span key={y} className="absolute" style={{ left: at(m) }}>{y}</span>)}</div>
-          <div className="relative h-6 text-[0.9rem] text-slate">
-            <span className="absolute left-0">{lang === "fr" ? "sept." : "Sept"}</span>
-            {quarters.map(({ m, q }) => <span key={m} className="absolute" style={{ left: at(m) }}>{names[lang][q]}</span>)}
+          <div className="flex text-center text-[0.85rem] text-slate">
+            {months.map(({ i, m }) => <abbr key={i} title={monthNames(lang, i)} className={`flex-1 border-l py-0.5 no-underline ${m === 0 ? "border-slate font-bold text-ink" : "border-line"}`}>{initials[lang][m]}</abbr>)}
           </div>
-          <div className="relative mt-1.5 h-60">
-            {quarters.map(({ m, q }) => <span key={m} className={`absolute top-0 h-[8.25rem] w-px ${q === 0 ? "bg-slate/50" : "bg-line"}`} style={{ left: at(m) }} />)}
-            {schools.map((s) => <p key={s.place} className="absolute top-2 flex h-11 items-center rounded-md bg-school gap-x-2 px-3" style={{ left: at(s.from), width: at(s.to - s.from) }}><strong className="whitespace-nowrap">{s.place}</strong><span className="text-[0.95rem] whitespace-nowrap">{s.when[lang]}</span></p>)}
+          <div className="relative h-60">
+            {months.map(({ i, m }) => <span key={i} className={`absolute top-0 h-[8.25rem] w-px ${m === 0 ? "bg-slate" : "bg-line/60"}`} style={{ left: at(i) }} />)}
+            {schools.map((s) => <p key={s.place} className={`absolute top-2 flex h-11 items-center gap-x-2 rounded-md px-3 ${s.kind === "gap" ? "border-2 border-accent bg-white" : "bg-school"}`} style={{ left: at(s.from), width: `calc(${at(s.to - s.from)} - 3px)` }}><strong className="whitespace-nowrap">{(lang === "en" && s.placeEn) || s.place}</strong><span className="text-[0.95rem] whitespace-nowrap">{s.text[lang] || s.when[lang]}</span></p>)}
             {jobs.map((j) => (
               <div key={j.place}>
-                <a href={`#${j.id}`} aria-label={j.place} className="absolute top-[4.25rem] h-16 rounded-md bg-accent transition-colors hover:bg-ink" style={{ left: at(j.from), width: `calc(${at(j.to - j.from)} - 3px)` }} />
+                <a href={`#${j.id}`} aria-label={j.place} className="absolute top-[4.25rem] flex h-16 items-center justify-center rounded-md bg-accent text-[0.95rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-ink" style={{ left: at(j.from), width: `calc(${at(j.to - j.from)} - 3px)` }}>{j.length?.[lang]}</a>
                 <p className="absolute top-[9rem] leading-snug" style={{ left: at(j.label ?? j.from), width: j.width }}><a href={`#${j.id}`} className="font-bold hover:underline">{j.place}</a><br /><span className="text-[0.95rem] text-slate">{j.when[lang]}</span><br /><span className="text-[0.95rem]">{j.text[lang]}</span></p>
               </div>
             ))}
@@ -37,8 +36,8 @@ export function Timeline({ lang }: { lang: Lang }) {
         {/* Small screens: the same steps, most recent first. */}
         <ol className="num grid gap-3 lg:hidden">
           {[...timeline].sort((a, b) => b.from - a.from).map((t) => (
-            <li key={t.place} className={`grid grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-md px-3.5 py-3 ${t.kind === "next" ? "bg-spot text-white" : t.kind === "job" ? "bg-accent text-white" : "bg-school"}`}>
-              <span className="font-bold">{t.kind === "next" ? t.text[lang] : t.place}</span><span className="text-[0.95rem]">{t.when[lang]}</span>
+            <li key={t.place} className={`grid grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-md px-3.5 py-3 ${t.kind === "next" ? "bg-spot text-white" : t.kind === "job" ? "bg-accent text-white" : t.kind === "gap" ? "border-2 border-accent bg-white" : "bg-school"}`}>
+              <span className="font-bold">{t.kind === "next" ? t.text[lang] : (lang === "en" && t.placeEn) || t.place}</span><span className="text-[0.95rem]">{t.when[lang]}</span>
             </li>
           ))}
         </ol>
